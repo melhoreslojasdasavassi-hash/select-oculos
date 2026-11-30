@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select Óculos</title>
+<style>
+:root{--tinta:#1c1c1c;--ouro:#b08d57;--cinza:#6b6b6b;--linha:#e8e4dd}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--tinta)}
+header{text-align:center;padding:44px 20px 28px;border-bottom:1px solid var(--linha)}
+header h1{margin:0;font-size:1.6rem;letter-spacing:.28em;font-weight:600}
+header .sub{margin:10px 0 0;color:var(--cinza);font-size:.9rem;letter-spacing:.06em}
+header .end{margin:14px 0 0;color:var(--cinza);font-size:.82rem;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.peca{border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.peca .foto{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f6f4f1}
+.peca .info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.peca h2{margin:0;font-size:.98rem;font-weight:600;letter-spacing:.02em}
+.peca .preco{margin:0;font-size:1.05rem;color:var(--ouro);font-weight:700}
+.peca a{margin-top:auto;display:block;padding:12px;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;font-size:.92rem}
+footer{text-align:center;padding:26px 16px 44px;font-size:.85rem;color:var(--cinza);border-top:1px solid var(--linha);line-height:1.7}
+footer a{color:var(--tinta)}
+</style>
+</head>
+<body>
+<header>
+<h1>SELECT ÓCULOS</h1>
+<p class="sub">Ótica · Belo Horizonte</p>
+<p class="end">Rua Paraíba, 303 · Funcionários · BH/MG<br>(31) 3213-7026 · Enviamos para todo Brasil</p>
+</header>
+<main><div class="grade" id="grade"></div></main>
+<footer>Select Óculos · <a href="https://wa.me/5531987495570" target="_blank">(31) 98749-5570</a></footer>
+<script>
+var WHATSAPP = "https://wa.me/5531987495570";
+var PECAS = [
+{foto:"fotos/foto-01.jpg",nome:"Peça 1",preco:""},
+{foto:"fotos/foto-02.jpg",nome:"Peça 2",preco:""},
+{foto:"fotos/foto-03.jpg",nome:"Peça 3",preco:""},
+{foto:"fotos/foto-04.jpg",nome:"Peça 4",preco:""},
+{foto:"fotos/foto-05.jpg",nome:"Peça 5",preco:""},
+{foto:"fotos/foto-06.jpg",nome:"Peça 6",preco:""},
+{foto:"fotos/foto-07.jpg",nome:"Peça 7",preco:""},
+{foto:"fotos/foto-08.jpg",nome:"Peça 8",preco:""},
+{foto:"fotos/foto-09.jpg",nome:"Peça 9",preco:""},
+{foto:"fotos/foto-10.jpg",nome:"Peça 10",preco:""}
+];
+var grade = document.getElementById("grade");
+PECAS.forEach(function(p){
+var art = document.createElement("article");
+art.className = "peca";
+var img = document.createElement("img");
+img.className = "foto"; img.src = p.foto; img.alt = p.nome; img.loading = "lazy";
+var info = document.createElement("div");
+info.className = "info";
+var h = document.createElement("h2");
+h.textContent = p.nome;
+info.appendChild(h);
+if (p.preco) {
+var pr = document.createElement("p");
+pr.className = "preco";
+pr.textContent = p.preco;
+info.appendChild(pr);
+}
+var a = document.createElement("a");
+a.href = WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi a " + p.nome + " na vitrine e queria saber mais.");
+a.target = "_blank";
+a.textContent = p.preco ? "Falar no WhatsApp" : "Perguntar o preço";
+info.appendChild(a);
+art.appendChild(img);
+art.appendChild(info);
+grade.appendChild(art);
+});
+</script>
+</body>
+</html>
