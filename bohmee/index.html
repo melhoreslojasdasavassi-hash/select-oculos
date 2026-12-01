@@ -4,80 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BÖHMEE</title>
+<meta name="description" content="Vitrine da BÖHMEE: moda feminina com curadoria própria em Belo Horizonte/MG. Compre no site, fale com a loja pelo WhatsApp e venha provar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:linear-gradient(160deg,#fdf7f9,#f4f1fb 50%,#eef6fb);color:#2b2b33;padding:24px 16px 48px}
-header{text-align:center;margin-bottom:28px}
-h1{font-size:1.6rem;letter-spacing:.12em;margin:0 0 6px}
-.sub{font-size:.9rem;color:#7a7a88;margin:0}
-h2{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 14px;color:#6b5b7b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(120,110,150,.1);display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f4f1fb}
-.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
-a.nome{font-size:.9rem;font-weight:600;line-height:1.25;color:#2b2b33;text-decoration:none}
-.preco{font-size:.85rem;color:#7a7a88}
-.pix{font-size:.85rem;font-weight:700;color:#2b2b33}
-.tam{font-size:.75rem;color:#9a9aa8}
-.zap{margin-top:auto;display:block;text-align:center;padding:10px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font-size:.8rem;font-weight:600}
-footer{margin-top:40px;text-align:center;font-size:.75rem;color:#9a9aa8}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f2ef;color:#161513;font-family:'Poppins',system-ui,-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.pill{display:inline-block;border-radius:999px;padding:11px 22px;font-size:13.5px;font-weight:500;transition:.2s}
+.pill.dark{background:#141311;color:#fff}
+.pill.dark:hover{background:#3a3833}
+.pill.light{background:#fff;color:#141311}
+.pill.light:hover{background:#eae6de}
+.pill.big{padding:14px 32px;font-size:14.5px}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:22px;padding:11px 24px;background:rgba(244,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e1d9}
+.top .brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;letter-spacing:.22em}
+.top nav{display:flex;gap:20px;margin:0 auto}
+.top nav a{font-size:13px;font-weight:500;color:#8b857b;transition:.2s}
+.top nav a:hover{color:#161513}
+.hero{background:#141311;color:#fff;text-align:center;padding:92px 24px 76px}
+.hero-eyebrow{font-size:13px;font-weight:300;color:rgba(255,255,255,.65);margin:0 0 28px}
+.logo{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(34px,6vw,46px);letter-spacing:.3em;text-indent:.3em;margin:0 0 24px}
+.hero-p{max-width:560px;margin:0 auto 32px;font-size:15px;font-weight:300;line-height:1.75;color:rgba(255,255,255,.72)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-bottom:28px}
+.hero-wpp{color:#fff;font-size:14px;font-weight:500;padding:11px 6px;display:inline-block;transition:.2s}
+.hero-wpp:hover{opacity:.75}
+.hero-feats{font-size:12.5px;font-weight:300;color:rgba(255,255,255,.55);margin:0}
+.sec{max-width:1060px;margin:0 auto;padding:86px 24px}
+.sec-center{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#8b857b;margin:0 0 14px}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.sec h2{font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.18;letter-spacing:-.01em;margin:0 0 10px}
+.sub{font-size:14px;color:#8b857b;margin:0 0 36px}
+.canais{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.canal{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:18px 20px;text-align:left;transition:.2s}
+.canal:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,19,17,.07)}
+.cv{display:block;min-width:0}
+.k{display:block;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8b857b;margin-bottom:4px}
+.v{display:block;font-size:15px;font-weight:500}
+.ar{margin-left:auto;color:#8b857b;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 38px}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,19,17,.08)}
+.card-link{display:block}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f4f2ef}
+.card-body{padding:16px 18px 8px}
+.cat{display:block;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8b857b}
+.card h3{font-size:15px;font-weight:600;line-height:1.35;margin:6px 0 0}
+.preco{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15.5px;font-weight:600;margin:8px 0 0}
+.preco s{font-size:12.5px;font-weight:400;color:#8b857b}
+.tam{font-size:12.5px;color:#8b857b;margin:6px 0 0}
+.wpp{display:block;margin:auto 18px 18px;padding:11px 14px;text-align:center;border:1px solid #e5e1d9;border-radius:999px;font-size:13px;font-weight:500;transition:.2s}
+.wpp:hover{background:#141311;color:#fff;border-color:#141311}
+.tudo{text-align:center;margin:0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;text-align:left}
+.tre{background:#fff;border-radius:14px;padding:24px}
+.tre h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.tre p{font-size:13.5px;color:#8b857b;line-height:1.65;margin:0}
+.tre .lead{font-size:14px;color:#161513;line-height:1.7;margin:0 0 10px;font-weight:400}
+.hor{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:9px 0;border-top:1px solid #f0ede7}
+.hor:first-of-type{border-top:0;padding-top:0}
+.hor span{color:#8b857b}
+.hor strong{font-weight:500;color:#161513}
+.btn-loja{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:999px;background:#141311;color:#fff;font-size:13.5px;font-weight:500;transition:.2s}
+.btn-loja:hover{background:#3a3833}
+.nota{font-size:12.5px;color:#8b857b;margin-top:28px}
+footer{padding:32px 24px;text-align:center;font-size:12.5px;color:#8b857b;border-top:1px solid #e5e1d9}
+footer p{margin:4px 0}
+footer strong{color:#161513;font-weight:600}
+footer a{color:#161513;font-weight:500}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.tres{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap}.top nav{order:3;width:100%;justify-content:center;margin-top:4px}}
 </style>
 </head>
 <body>
-<header>
-<h1>BÖHMEE</h1>
-<p class="sub">Escolha a peça e fale com a loja no WhatsApp</p>
+<header class="top" id="top">
+<span class="brand">BÖHMEE</span>
+<nav>
+<a href="#canais">Canais</a>
+<a href="#vitrine">Vitrine</a>
+<a href="#loja">A loja</a>
+</nav>
+<a class="pill dark" href="https://www.bohmee.com.br" target="_blank" rel="noopener">Comprar</a>
 </header>
-
-<h2>Lançamentos</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank">Corset Peplum Village</a><div class="preco">R$ 159,00</div><div class="pix">Pix R$ 151,05</div><div class="tam">Tam. P, M</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank">Blusa Assimétrica Metal MyPlace</a><div class="preco">R$ 369,00</div><div class="pix">Pix R$ 350,55</div><div class="tam">Tam. PP, P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank">Falar no WhatsApp</a></div></div>
+<main>
+<section class="hero">
+<p class="hero-eyebrow">Belo Horizonte · Prado e Savassi · enviamos para todo o Brasil</p>
+<h1 class="logo">BÖHMEE</h1>
+<p class="hero-p">Moda feminina com curadoria própria: do corset ao vestido longo, peças que vestem o dia e a festa. Compre pelo site e receba em casa, ou fale com a gente pelo WhatsApp.</p>
+<div class="hero-cta">
+<a class="pill light" href="https://www.bohmee.com.br" target="_blank" rel="noopener">Comprar no site</a>
+<a class="hero-wpp" href="https://wa.me/553194303045" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>Roupas</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank">Corset Peplum Village</a><div class="preco">R$ 159,00</div><div class="pix">Pix R$ 151,05</div><div class="tam">Tam. P, M</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank">Blusa Assimétrica Metal MyPlace</a><div class="preco">R$ 369,00</div><div class="pix">Pix R$ 350,55</div><div class="tam">Tam. PP, P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank">Falar no WhatsApp</a></div></div>
+<p class="hero-feats">5% off no Pix · 6x sem juros · Frete grátis acima de R$ 499 · Cupom BEMVINDA10</p>
+</section>
+<section id="canais" class="sec sec-center">
+<p class="eyebrow"><span class="dot"></span>Todos os canais</p>
+<h2>Compre, fale com a gente, venha provar</h2>
+<p class="sub">Escolha por onde falar com a loja.</p>
+<div class="canais">
+<a class="canal" href="https://www.bohmee.com.br" target="_blank" rel="noopener"><span class="cv"><span class="k">Loja online</span><span class="v">bohmee.com.br</span></span><span class="ar">→</span></a>
+<a class="canal" href="https://wa.me/553194303045" target="_blank" rel="noopener"><span class="cv"><span class="k">WhatsApp</span><span class="v">(31) 99430-3045</span></span><span class="ar">→</span></a>
+<a class="canal" href="mailto:lojabohmee@gmail.com"><span class="cv"><span class="k">E-mail</span><span class="v">lojabohmee@gmail.com</span></span><span class="ar">→</span></a>
+<a class="canal" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Ant%C3%B4nio+de+Albuquerque+625+Savassi+Belo+Horizonte+MG" target="_blank" rel="noopener"><span class="cv"><span class="k">Como chegar</span><span class="v">Savassi · Belo Horizonte/MG</span></span><span class="ar">→</span></a>
 </div>
-
-<h2>Best Sellers</h2>
+</section>
+<section id="vitrine" class="sec sec-center">
+<p class="eyebrow"><span class="dot"></span>Vitrine</p>
+<h2>Peças em destaque agora</h2>
+<p class="sub">Uma seleção de cada categoria do site hoje. Cada foto abre a página da peça.</p>
 <div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/conjunto-cetim-celine-c3kjp/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_2738-b3b85e122656c3d51a17945723650331-1024-1024.webp" alt="Conjunto Cetim Celine"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/conjunto-cetim-celine-c3kjp/" target="_blank">Conjunto Cetim Celine</a><div class="preco">R$ 479,00</div><div class="pix">Pix R$ 455,05</div><div class="tam">Tam. PP, P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Conjunto%20Cetim%20Celine" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/calca-alfaiataria-kansas-5l4r1/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_1886-8edef66cec8b2f857817835466049243-1024-1024.webp" alt="Calça Alfaiataria Kansas"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/calca-alfaiataria-kansas-5l4r1/" target="_blank">Calça Alfaiataria Kansas</a><div class="preco">R$ 249,00</div><div class="pix">Pix R$ 236,55</div><div class="tam">Tam. P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Calca%20Alfaiataria%20Kansas" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village" loading="lazy"><div class="card-body"><span class="cat">Lançamentos</span><h3>Corset Peplum Village</h3><p class="preco"><strong>R$ 151,05 no Pix</strong><s>R$ 159,00</s></p><p class="tam">Tam. P, M</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>Acessórios</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/lenco-crepe-chiffon-franjas-13ous/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/acessarios-2-a4d1962ca19a960bf417937353267342-1024-1024.webp" alt="Lenço Crepe Chiffon Franjas"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/lenco-crepe-chiffon-franjas-13ous/" target="_blank">Lenço Crepe Chiffon Franjas</a><div class="preco">R$ 119,00</div><div class="pix">Pix R$ 113,05</div><div class="tam">Tam. Único</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Lenco%20Crepe%20Chiffon%20Franjas" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/lenco-croche-franjas-1ivu6/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/acessarios-88d94e38b69740276e17937353980685-1024-1024.webp" alt="Lenço Crochê Franjas"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/lenco-croche-franjas-1ivu6/" target="_blank">Lenço Crochê Franjas</a><div class="preco">R$ 129,00</div><div class="pix">Pix R$ 122,55</div><div class="tam">Tam. Único</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Lenco%20Croche%20Franjas" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace" loading="lazy"><div class="card-body"><span class="cat">Lançamentos</span><h3>Blusa Assimétrica Metal MyPlace</h3><p class="preco"><strong>R$ 350,55 no Pix</strong><s>R$ 369,00</s></p><p class="tam">Tam. PP, P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>MyPlace</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank">Blusa Assimétrica Metal MyPlace</a><div class="preco">R$ 369,00</div><div class="pix">Pix R$ 350,55</div><div class="tam">Tam. PP, P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/bermuda-jeans-cargo-myplace-1o3u3/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4385-9e60ae259a9c7d24e717955530040772-1024-1024.webp" alt="Bermuda Jeans Cargo MyPlace"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/bermuda-jeans-cargo-myplace-1o3u3/" target="_blank">Bermuda Jeans Cargo MyPlace</a><div class="preco">R$ 529,00</div><div class="pix">Pix R$ 502,55</div><div class="tam">Tam. 34, 36, 38, 40</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Bermuda%20Jeans%20Cargo%20MyPlace" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village" loading="lazy"><div class="card-body"><span class="cat">Roupas</span><h3>Corset Peplum Village</h3><p class="preco"><strong>R$ 151,05 no Pix</strong><s>R$ 159,00</s></p><p class="tam">Tam. P, M</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>Vale Presente</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/vale-presente-45000-yfn48/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/6-ff1a8514d016e6df0f17659208133957-1024-1024.webp" alt="Vale Presente R$ 450,00"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/vale-presente-45000-yfn48/" target="_blank">Vale Presente R$ 450,00</a><div class="preco">R$ 450,00</div><div class="pix">Pix R$ 427,50</div><div class="tam">Tam. Único</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20comprar%20o%20Vale%20Presente%20de%20450" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/vale-presente-25000-hgtm3/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/2-7f26a9c24e8611063f17659207692172-1024-1024.webp" alt="Vale Presente R$ 250,00"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/vale-presente-25000-hgtm3/" target="_blank">Vale Presente R$ 250,00</a><div class="preco">R$ 250,00</div><div class="pix">Pix R$ 237,50</div><div class="tam">Tam. Único</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20comprar%20o%20Vale%20Presente%20de%20250" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace" loading="lazy"><div class="card-body"><span class="cat">Roupas</span><h3>Blusa Assimétrica Metal MyPlace</h3><p class="preco"><strong>R$ 350,55 no Pix</strong><s>R$ 369,00</s></p><p class="tam">Tam. PP, P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>Natal</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank">Corset Peplum Village</a><div class="preco">R$ 159,00</div><div class="pix">Pix R$ 151,05</div><div class="tam">Tam. P, M</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4209-b5ef15e2828189f12817955379660863-1024-1024.webp" alt="Vestido Longo Mallorca"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank">Vestido Longo Mallorca</a><div class="preco">R$ 449,00</div><div class="pix">Pix R$ 426,55</div><div class="tam">Tam. P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Vestido%20Longo%20Mallorca" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/conjunto-cetim-celine-c3kjp/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_2738-b3b85e122656c3d51a17945723650331-1024-1024.webp" alt="Conjunto Cetim Celine" loading="lazy"><div class="card-body"><span class="cat">Best Sellers</span><h3>Conjunto Cetim Celine</h3><p class="preco"><strong>R$ 455,05 no Pix</strong><s>R$ 479,00</s></p><p class="tam">Tam. PP, P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Conjunto%20Cetim%20Celine" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<h2>Réveillon</h2>
-<div class="grid">
-<div class="card"><a href="https://www.bohmee.com.br/produtos/blusa-alfaiataria-gola-alta-monza-jmss9/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4430-3356f4a85b9185be3117955528897492-1024-1024.webp" alt="Blusa Alfaiataria Gola Alta Monza"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/blusa-alfaiataria-gola-alta-monza-jmss9/" target="_blank">Blusa Alfaiataria Gola Alta Monza</a><div class="preco">R$ 249,00</div><div class="pix">Pix R$ 236,55</div><div class="tam">Tam. P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Alfaiataria%20Gola%20Alta%20Monza" target="_blank">Falar no WhatsApp</a></div></div>
-<div class="card"><a href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4209-b5ef15e2828189f12817955379660863-1024-1024.webp" alt="Vestido Longo Mallorca"></a><div class="info"><a class="nome" href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank">Vestido Longo Mallorca</a><div class="preco">R$ 449,00</div><div class="pix">Pix R$ 426,55</div><div class="tam">Tam. P, M, G</div><a class="zap" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Vestido%20Longo%20Mallorca" target="_blank">Falar no WhatsApp</a></div></div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/calca-alfaiataria-kansas-5l4r1/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_1886-8edef66cec8b2f857817835466049243-1024-1024.webp" alt="Calça Alfaiataria Kansas" loading="lazy"><div class="card-body"><span class="cat">Best Sellers</span><h3>Calça Alfaiataria Kansas</h3><p class="preco"><strong>R$ 236,55 no Pix</strong><s>R$ 249,00</s></p><p class="tam">Tam. P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Calca%20Alfaiataria%20Kansas" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
-
-<footer>BÖHMEE · Toque em "Falar no WhatsApp" para consultar tamanhos e disponibilidade</footer>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/lenco-crepe-chiffon-franjas-13ous/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/acessarios-2-a4d1962ca19a960bf417937353267342-1024-1024.webp" alt="Lenço Crepe Chiffon Franjas" loading="lazy"><div class="card-body"><span class="cat">Acessórios</span><h3>Lenço Crepe Chiffon Franjas</h3><p class="preco"><strong>R$ 113,05 no Pix</strong><s>R$ 119,00</s></p><p class="tam">Tam. Único</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Lenco%20Crepe%20Chiffon%20Franjas" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/lenco-croche-franjas-1ivu6/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/acessarios-88d94e38b69740276e17937353980685-1024-1024.webp" alt="Lenço Crochê Franjas" loading="lazy"><div class="card-body"><span class="cat">Acessórios</span><h3>Lenço Crochê Franjas</h3><p class="preco"><strong>R$ 122,55 no Pix</strong><s>R$ 129,00</s></p><p class="tam">Tam. Único</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Lenco%20Croche%20Franjas" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/blusa-assimetrica-metal-myplace-50mwr/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_3186-33cbdd700aed21785717956952302707-1024-1024.webp" alt="Blusa Assimétrica Metal MyPlace" loading="lazy"><div class="card-body"><span class="cat">MyPlace</span><h3>Blusa Assimétrica Metal MyPlace</h3><p class="preco"><strong>R$ 350,55 no Pix</strong><s>R$ 369,00</s></p><p class="tam">Tam. PP, P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Assimetrica%20Metal%20MyPlace" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/bermuda-jeans-cargo-myplace-1o3u3/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4385-9e60ae259a9c7d24e717955530040772-1024-1024.webp" alt="Bermuda Jeans Cargo MyPlace" loading="lazy"><div class="card-body"><span class="cat">MyPlace</span><h3>Bermuda Jeans Cargo MyPlace</h3><p class="preco"><strong>R$ 502,55 no Pix</strong><s>R$ 529,00</s></p><p class="tam">Tam. 34, 36, 38, 40</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Bermuda%20Jeans%20Cargo%20MyPlace" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/vale-presente-45000-yfn48/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/6-ff1a8514d016e6df0f17659208133957-1024-1024.webp" alt="Vale Presente R$ 450,00" loading="lazy"><div class="card-body"><span class="cat">Vale Presente</span><h3>Vale Presente R$ 450,00</h3><p class="preco"><strong>R$ 427,50 no Pix</strong><s>R$ 450,00</s></p><p class="tam">Tam. Único</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20comprar%20o%20Vale%20Presente%20de%20450" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/vale-presente-25000-hgtm3/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/2-7f26a9c24e8611063f17659207692172-1024-1024.webp" alt="Vale Presente R$ 250,00" loading="lazy"><div class="card-body"><span class="cat">Vale Presente</span><h3>Vale Presente R$ 250,00</h3><p class="preco"><strong>R$ 237,50 no Pix</strong><s>R$ 250,00</s></p><p class="tam">Tam. Único</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20comprar%20o%20Vale%20Presente%20de%20250" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/corset-peplum-village-h5ktz/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4685-7ef5d53ab55a5be8e717956949657770-1024-1024.webp" alt="Corset Peplum Village" loading="lazy"><div class="card-body"><span class="cat">Natal</span><h3>Corset Peplum Village</h3><p class="preco"><strong>R$ 151,05 no Pix</strong><s>R$ 159,00</s></p><p class="tam">Tam. P, M</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Corset%20Peplum%20Village" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4209-b5ef15e2828189f12817955379660863-1024-1024.webp" alt="Vestido Longo Mallorca" loading="lazy"><div class="card-body"><span class="cat">Natal</span><h3>Vestido Longo Mallorca</h3><p class="preco"><strong>R$ 426,55 no Pix</strong><s>R$ 449,00</s></p><p class="tam">Tam. P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Vestido%20Longo%20Mallorca" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/blusa-alfaiataria-gola-alta-monza-jmss9/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4430-3356f4a85b9185be3117955528897492-1024-1024.webp" alt="Blusa Alfaiataria Gola Alta Monza" loading="lazy"><div class="card-body"><span class="cat">Réveillon</span><h3>Blusa Alfaiataria Gola Alta Monza</h3><p class="preco"><strong>R$ 236,55 no Pix</strong><s>R$ 249,00</s></p><p class="tam">Tam. P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20a%20Blusa%20Alfaiataria%20Gola%20Alta%20Monza" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+<div class="card">
+<a class="card-link" href="https://www.bohmee.com.br/produtos/vestido-longo-mallorca-1y4tu/" target="_blank" rel="noopener"><img src="https://acdn-us.mitiendanube.com/stores/001/270/413/products/img_4209-b5ef15e2828189f12817955379660863-1024-1024.webp" alt="Vestido Longo Mallorca" loading="lazy"><div class="card-body"><span class="cat">Réveillon</span><h3>Vestido Longo Mallorca</h3><p class="preco"><strong>R$ 426,55 no Pix</strong><s>R$ 449,00</s></p><p class="tam">Tam. P, M, G</p></div></a>
+<a class="wpp" href="https://wa.me/553194303045?text=Ola!%20Quero%20saber%20mais%20sobre%20o%20Vestido%20Longo%20Mallorca" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</div>
+<p class="tudo"><a class="pill dark big" href="https://www.bohmee.com.br" target="_blank" rel="noopener">Ver tudo no site</a></p>
+</section>
+<section class="sec sec-center">
+<p class="eyebrow"><span class="dot"></span>Por que BÖHMEE</p>
+<h2>Curadoria própria, feita em BH</h2>
+<div class="tres">
+<div class="tre"><h3>Curadoria própria</h3><p>Cada peça é escolhida uma a uma pela equipe, do corset ao vestido longo.</p></div>
+<div class="tre"><h3>Veste de verdade</h3><p>Modelagem testada no provador, com tamanhos do PP ao G.</p></div>
+<div class="tre"><h3>Compra sem susto</h3><p>5% off no Pix, 6x sem juros e frete grátis acima de R$ 499.</p></div>
+</div>
+</section>
+<section id="loja" class="sec sec-center">
+<p class="eyebrow"><span class="dot"></span>A loja</p>
+<h2>Venha provar em BH</h2>
+<p class="sub">Duas lojas na cidade, provador e atendimento direto com a gente.</p>
+<div class="tres">
+<div class="tre">
+<span class="k">Endereço</span>
+<p class="lead">Rua Antônio de Albuquerque, 625 — Savassi<br>Rua Turfa, 440 — Prado<br>Belo Horizonte/MG</p>
+</div>
+<div class="tre">
+<span class="k">Horário</span>
+<div class="hor"><span>Segunda a sexta</span><strong>10h às 19h</strong></div>
+<div class="hor"><span>Sábado</span><strong>10h às 15h</strong></div>
+<div class="hor"><span>Domingo</span><strong>Fechado</strong></div>
+</div>
+<div class="tre">
+<span class="k">Contato</span>
+<p class="lead">(31) 99430-3045 · WhatsApp para compras<br>lojabohmee@gmail.com</p>
+<a class="btn-loja" href="https://wa.me/553194303045" target="_blank" rel="noopener">Falar com a loja</a>
+</div>
+</div>
+<p class="nota">Primeira compra tem 10% off com o cupom BEMVINDA10.</p>
+</section>
+</main>
+<footer>
+<p><strong>BÖHMEE</strong> · Moda feminina · Belo Horizonte/MG · CNPJ 47.166.444/0001-65</p>
+<p><a href="https://www.bohmee.com.br" target="_blank" rel="noopener">bohmee.com.br</a> · <a href="https://wa.me/553194303045" target="_blank" rel="noopener">WhatsApp (31) 99430-3045</a></p>
+</footer>
 </body>
 </html>
