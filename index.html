@@ -64,7 +64,7 @@ pr.textContent = p.preco;
 info.appendChild(pr);
 }
 var a = document.createElement("a");
-a.href = WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi a " + p.nome + " na vitrine e queria saber mais.");
+a.href = WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi o " + p.nome + " na vitrine e queria saber mais.");
 a.target = "_blank";
 a.textContent = p.preco ? "Falar no WhatsApp" : "Perguntar o preço";
 info.appendChild(a);
