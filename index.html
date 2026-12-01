@@ -22,6 +22,16 @@ main{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
 .peca a{margin-top:auto;display:block;padding:12px;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;font-size:.92rem}
 footer{text-align:center;padding:26px 16px 44px;font-size:.85rem;color:var(--cinza);border-top:1px solid var(--linha);line-height:1.7}
 footer a{color:var(--tinta)}
+.salvar{text-align:center;padding:30px 16px 8px;border-top:1px solid var(--linha)}
+.salvar h2{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:.04em}
+.salvar p{margin:10px 0 0;color:var(--cinza);font-size:.9rem;line-height:1.6}
+.salvar .qr{display:inline-block;margin:16px 0 0;padding:14px;background:#fff;border:1px solid var(--linha);border-radius:14px}
+.salvar .qr img{display:block;width:220px;height:220px}
+.salvar .site{margin:8px 0 0;font-size:.82rem;color:var(--cinza);word-break:break-all}
+.salvar button{display:block;max-width:320px;margin:14px auto 0;padding:12px 18px;text-align:center;background:#25d366;color:#fff;border:0;border-radius:10px;font-weight:700;font-size:.92rem;font-family:inherit;cursor:pointer}
+.salvar .aviso{display:block;max-width:440px;margin:12px auto 0;padding:14px 16px;background:#faf8f5;border:1px solid var(--linha);border-radius:10px;color:var(--tinta);font-size:.88rem;line-height:1.6}
+.salvar .aviso[hidden]{display:none}
+.salvar .aviso p{margin:0;color:var(--tinta)}
 </style>
 </head>
 <body>
@@ -71,6 +81,43 @@ info.appendChild(a);
 art.appendChild(img);
 art.appendChild(info);
 grade.appendChild(art);
+});
+</script>
+<section class="salvar">
+<h2>Leve a Select com você</h2>
+<p>Salve a vitrine no celular para ver os óculos quando quiser, sem perder o link.</p>
+<div class="qr">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=https%3A%2F%2Fmelhoreslojasdasavassi-hash.github.io%2Fselect-oculos%2F" alt="QR code da vitrine Select Óculos" width="220" height="220">
+</div>
+<p class="site">melhoreslojasdasavassi-hash.github.io/select-oculos</p>
+<button type="button" id="btn-ajuda">Salvar este site no celular</button>
+<div class="aviso" id="aviso-ajuda" hidden>
+<p><strong>No iPhone:</strong> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p>
+<p><strong>No Android:</strong> toque no menu de três pontos do navegador e depois em "Adicionar à tela inicial".</p>
+</div>
+<button type="button" id="btn-copiar">Copiar link</button>
+<div class="aviso" id="aviso-copiado" hidden>Link copiado!</div>
+</section>
+<script>
+var SITE = "https://melhoreslojasdasavassi-hash.github.io/select-oculos/";
+document.getElementById("btn-ajuda").addEventListener("click", function(){
+var aviso = document.getElementById("aviso-ajuda");
+aviso.hidden = !aviso.hidden;
+});
+document.getElementById("btn-copiar").addEventListener("click", function(){
+var aviso = document.getElementById("aviso-copiado");
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(SITE);
+} else {
+var campo = document.createElement("textarea");
+campo.value = SITE;
+document.body.appendChild(campo);
+campo.select();
+document.execCommand("copy");
+document.body.removeChild(campo);
+}
+aviso.hidden = false;
+setTimeout(function(){ aviso.hidden = true; }, 2500);
 });
 </script>
 </body>
