@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Café Bonjour · Atendimento por mesa</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf7f2;color:#2b2118}
+header{padding:28px 20px 20px;text-align:center;background:#fff;border-bottom:1px solid #eadfd2}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+.sub{margin:0 0 18px;color:#7a6a58;font-size:15px}
+.cfg{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#f6efe6;border:1px solid #eadfd2;border-radius:12px;padding:10px 14px;font-size:13px;color:#7a6a58}
+.cfg input{border:1px solid #d9c9b6;border-radius:8px;padding:7px 10px;font-size:14px;width:170px;background:#fff;color:#2b2118}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:20px;max-width:1100px;margin:0 auto}
+.mesa{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #eadfd2;border-radius:14px;overflow:hidden;transition:.15s}
+.mesa:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.foto{aspect-ratio:4/3;background:#f2ece3;display:flex;align-items:center;justify-content:center;color:#b9a894;font-size:12px;border-bottom:1px dashed #e2d5c5}
+.nome{padding:10px 12px 4px;font-weight:600;font-size:15px}
+.btn{margin:0 12px 12px;background:#25d366;color:#fff;text-align:center;padding:8px;border-radius:9px;font-size:13px;font-weight:600}
+footer{text-align:center;padding:24px;color:#9c8b78;font-size:12px}
+</style></head><body>
+<header><h1>Café Bonjour</h1><p class="sub">Escolha sua mesa e chame o atendimento</p>
+<div class="cfg"><label for="zap">WhatsApp da cafeteria</label><input id="zap" value="5531987248809" inputmode="numeric"></div></header>
+<main id="mesas"></main>
+<footer>Rua Curitiba, 1800 · Lourdes · Belo Horizonte</footer>
+<script>
+var zap=document.getElementById('zap'),main=document.getElementById('mesas');
+function render(){var n=zap.value.replace(/\D/g,'');var h='';for(var i=1;i<=100;i++){var m=('0'+i).slice(-2);h+='<a class="mesa" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent('Chamando atendimento mesa '+m)+'"><div class="foto">Foto da mesa</div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a>';}main.innerHTML=h;}
+zap.addEventListener('input',function(){render();try{localStorage.setItem('zapBonjour',zap.value)}catch(e){}});
+try{var s=localStorage.getItem('zapBonjour');if(s)zap.value=s}catch(e){}
+render();
+</script></body></html>
