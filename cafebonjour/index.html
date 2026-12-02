@@ -5,18 +5,23 @@ h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
 .sub{margin:0 0 18px;color:#7a6a58;font-size:15px}
 .cfg{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#f6efe6;border:1px solid #eadfd2;border-radius:12px;padding:10px 14px;font-size:13px;color:#7a6a58}
 .cfg input{border:1px solid #d9c9b6;border-radius:8px;padding:7px 10px;font-size:14px;width:170px;background:#fff;color:#2b2118}
+.dica{max-width:640px;margin:14px auto 0;font-size:12px;color:#9c8b78;line-height:1.5}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:20px;max-width:1100px;margin:0 auto}
-.mesa{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #eadfd2;border-radius:14px;overflow:hidden;transition:.15s}
+.mesa{background:#fff;border:1px solid #eadfd2;border-radius:14px;overflow:hidden;transition:.15s}
 .mesa:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mesa a{display:block;text-decoration:none;color:inherit}
 .foto{aspect-ratio:4/3;background:#f2ece3;display:flex;align-items:center;justify-content:center;color:#b9a894;font-size:12px;border-bottom:1px dashed #e2d5c5}
 .qr{display:flex;align-items:center;justify-content:center;padding:12px 0 4px;min-height:104px}
 .qr img,.qr canvas{width:96px;height:96px;display:block}
 .nome{padding:6px 12px 4px;font-weight:600;font-size:15px;text-align:center}
-.btn{margin:0 12px 12px;background:#25d366;color:#fff;text-align:center;padding:8px;border-radius:9px;font-size:13px;font-weight:600}
+.btn{margin:0 12px 8px;background:#25d366;color:#fff;text-align:center;padding:8px;border-radius:9px;font-size:13px;font-weight:600}
+.baixar{display:block;width:calc(100% - 24px);margin:0 12px 12px;background:#fff;color:#7a6a58;border:1px solid #d9c9b6;border-radius:9px;padding:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.baixar:hover{background:#f6efe6}
 footer{text-align:center;padding:24px;color:#9c8b78;font-size:12px}
 </style></head><body>
 <header><h1>Café Bonjour</h1><p class="sub">Escolha sua mesa e chame o atendimento</p>
-<div class="cfg"><label for="zap">WhatsApp da cafeteria</label><input id="zap" value="5531987248809" inputmode="numeric"></div></header>
+<div class="cfg"><label for="zap">WhatsApp da cafeteria</label><input id="zap" value="5531987248809" inputmode="numeric"></div>
+<p class="dica">No celular, toque em <b>Baixar QR</b> e depois em <b>Salvar imagem</b> para guardar o código na galeria.</p></header>
 <main id="mesas"></main>
 <footer>Rua Curitiba, 1800 · Lourdes · Belo Horizonte</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -27,7 +32,7 @@ function render(){
   var n=zap.value.replace(/\D/g,''),h='';
   for(var i=1;i<=100;i++){
     var m=(i<10?'0'+i:''+i),u=link(n,m);
-    h+='<a class="mesa" target="_blank" rel="noopener" href="'+u+'"><div class="foto">Foto da mesa</div><div class="qr" data-url="'+u+'"></div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a>';
+    h+='<div class="mesa" data-mesa="'+m+'"><a target="_blank" rel="noopener" href="'+u+'"><div class="foto">Foto da mesa</div><div class="qr" data-url="'+u+'"></div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a><button class="baixar" type="button">Baixar QR</button></div>';
   }
   main.innerHTML=h;
   var qrs=main.querySelectorAll('.qr');
@@ -37,6 +42,37 @@ function render(){
     else{qrs[j].innerHTML='<img alt="QR code mesa" src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data='+encodeURIComponent(u2)+'">';}
   }
 }
+function baixar(card){
+  var mesa=card.getAttribute('data-mesa'),qr=card.querySelector('.qr'),canvas=qr.querySelector('canvas');
+  if(!canvas){
+    var img=qr.querySelector('img');
+    if(img){window.open(img.src,'_blank');}
+    return;
+  }
+  var pad=24,labelH=56,out=document.createElement('canvas');
+  out.width=canvas.width+pad*2;out.height=canvas.height+pad*2+labelH;
+  var ctx=out.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,out.width,out.height);
+  ctx.drawImage(canvas,pad,pad);
+  ctx.fillStyle='#2b2118';ctx.font='bold 28px system-ui,sans-serif';ctx.textAlign='center';
+  ctx.fillText('Mesa '+mesa,out.width/2,canvas.height+pad+38);
+  var nome='qrcode-mesa-'+mesa+'.png';
+  function salvar(url,revogar){
+    var a=document.createElement('a');a.href=url;a.download=nome;a.rel='noopener';
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);if(revogar){URL.revokeObjectURL(url);}},2000);
+  }
+  if(out.toBlob){
+    out.toBlob(function(blob){
+      if(!blob){salvar(out.toDataURL('image/png'),false);return;}
+      salvar(URL.createObjectURL(blob),true);
+    },'image/png');
+  }else{salvar(out.toDataURL('image/png'),false);}
+}
+main.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.baixar'):null;
+  if(b){e.preventDefault();baixar(b.parentNode);}
+});
 zap.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){render();try{localStorage.setItem('zapBonjour',zap.value)}catch(e){}},500);});
 try{var s=localStorage.getItem('zapBonjour');if(s)zap.value=s}catch(e){}
 render();
