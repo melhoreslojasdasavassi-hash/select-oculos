@@ -3,8 +3,17 @@
 header{padding:28px 20px 20px;text-align:center;background:#fff;border-bottom:1px solid #eadfd2}
 h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
 .sub{margin:0 0 18px;color:#7a6a58;font-size:15px}
-.cfg{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#f6efe6;border:1px solid #eadfd2;border-radius:12px;padding:10px 14px;font-size:13px;color:#7a6a58}
-.cfg input{border:1px solid #d9c9b6;border-radius:8px;padding:7px 10px;font-size:14px;width:170px;background:#fff;color:#2b2118}
+.unidades{max-width:720px;margin:0 auto;background:#f6efe6;border:1px solid #eadfd2;border-radius:12px;padding:14px;text-align:left}
+.un-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
+.un-campos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.unidades label{font-size:13px;color:#7a6a58}
+.unidades input,.unidades select{border:1px solid #d9c9b6;border-radius:8px;padding:7px 10px;font-size:14px;background:#fff;color:#2b2118;font-family:inherit}
+.unidades input{width:170px}
+.unidades select{min-width:150px}
+.unidades button{border:1px solid #d9c9b6;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;background:#fff;color:#2b2118;cursor:pointer;font-family:inherit}
+.unidades button:hover{background:#fff4e6}
+.unidades button.remover{color:#a33a2a}
+.unidades button:disabled{opacity:.45;cursor:not-allowed}
 .dica{max-width:640px;margin:14px auto 0;font-size:12px;color:#9c8b78;line-height:1.5}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:20px;max-width:1100px;margin:0 auto}
 .mesa{background:#fff;border:1px solid #eadfd2;border-radius:14px;overflow:hidden;transition:.15s}
@@ -20,60 +29,29 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:
 footer{text-align:center;padding:24px;color:#9c8b78;font-size:12px}
 </style></head><body>
 <header><h1>Café Bonjour</h1><p class="sub">Escolha sua mesa e chame o atendimento</p>
-<div class="cfg"><label for="zap">WhatsApp da cafeteria</label><input id="zap" value="5531987248809" inputmode="numeric"></div>
+<div class="unidades">
+<div class="un-linha"><label for="unidade">Unidade</label><select id="unidade"></select><button id="addUnidade" type="button">Adicionar unidade</button><button id="delUnidade" type="button" class="remover">Remover unidade</button></div>
+<div class="un-campos"><label for="nomeUn">Nome da unidade</label><input id="nomeUn" placeholder="Unidade 1"><label for="zap">WhatsApp da unidade</label><input id="zap" value="5531987248809" inputmode="numeric" placeholder="5531987248809"></div>
+<p class="dica">A unidade escolhida define o WhatsApp de todas as 100 mesas: os botões verdes e os QR codes são gerados com o número dela. As unidades ficam salvas neste navegador.</p>
+</div>
 <p class="dica">No celular, toque em <b>Baixar QR</b> e depois em <b>Salvar imagem</b> para guardar o código na galeria.</p></header>
 <main id="mesas"></main>
 <footer>Rua Curitiba, 1800 · Lourdes · Belo Horizonte</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-var zap=document.getElementById('zap'),main=document.getElementById('mesas'),timer=null;
+var main=document.getElementById('mesas'),sel=document.getElementById('unidade'),nomeIn=document.getElementById('nomeUn'),zap=document.getElementById('zap'),addBtn=document.getElementById('addUnidade'),delBtn=document.getElementById('delUnidade'),timer=null;
+var units=[],active=0;
+function salvar(){try{localStorage.setItem('unidadesBonjour',JSON.stringify(units));localStorage.setItem('unidadeAtivaBonjour',String(active));}catch(e){}}
 function link(n,m){return 'https://wa.me/'+n+'?text='+encodeURIComponent('Chamando atendimento mesa '+m);}
-function render(){
-  var n=zap.value.replace(/\D/g,''),h='';
-  for(var i=1;i<=100;i++){
-    var m=(i<10?'0'+i:''+i),u=link(n,m);
-    h+='<div class="mesa" data-mesa="'+m+'"><a target="_blank" rel="noopener" href="'+u+'"><div class="foto">Foto da mesa</div><div class="qr" data-url="'+u+'"></div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a><button class="baixar" type="button">Baixar QR</button></div>';
-  }
-  main.innerHTML=h;
-  var qrs=main.querySelectorAll('.qr');
-  for(var j=0;j<qrs.length;j++){
-    var u2=qrs[j].getAttribute('data-url');
-    if(window.QRCode){new QRCode(qrs[j],{text:u2,width:96,height:96,correctLevel:QRCode.CorrectLevel.M});}
-    else{qrs[j].innerHTML='<img alt="QR code mesa" src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data='+encodeURIComponent(u2)+'">';}
-  }
-}
-function baixar(card){
-  var mesa=card.getAttribute('data-mesa'),qr=card.querySelector('.qr'),canvas=qr.querySelector('canvas');
-  if(!canvas){
-    var img=qr.querySelector('img');
-    if(img){window.open(img.src,'_blank');}
-    return;
-  }
-  var pad=24,labelH=56,out=document.createElement('canvas');
-  out.width=canvas.width+pad*2;out.height=canvas.height+pad*2+labelH;
-  var ctx=out.getContext('2d');
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,out.width,out.height);
-  ctx.drawImage(canvas,pad,pad);
-  ctx.fillStyle='#2b2118';ctx.font='bold 28px system-ui,sans-serif';ctx.textAlign='center';
-  ctx.fillText('Mesa '+mesa,out.width/2,canvas.height+pad+38);
-  var nome='qrcode-mesa-'+mesa+'.png';
-  function salvar(url,revogar){
-    var a=document.createElement('a');a.href=url;a.download=nome;a.rel='noopener';
-    document.body.appendChild(a);a.click();
-    setTimeout(function(){document.body.removeChild(a);if(revogar){URL.revokeObjectURL(url);}},2000);
-  }
-  if(out.toBlob){
-    out.toBlob(function(blob){
-      if(!blob){salvar(out.toDataURL('image/png'),false);return;}
-      salvar(URL.createObjectURL(blob),true);
-    },'image/png');
-  }else{salvar(out.toDataURL('image/png'),false);}
-}
-main.addEventListener('click',function(e){
-  var b=e.target.closest?e.target.closest('.baixar'):null;
-  if(b){e.preventDefault();baixar(b.parentNode);}
-});
-zap.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){render();try{localStorage.setItem('zapBonjour',zap.value)}catch(e){}},500);});
-try{var s=localStorage.getItem('zapBonjour');if(s)zap.value=s}catch(e){}
-render();
+function render(){ var n=(units[active].numero||'').replace(/\D/g,''),h=''; for(var i=1;i<=100;i++){ var m=(i<10?'0'+i:''+i),u=link(n,m); h+='<div class="mesa" data-mesa="'+m+'"><a target="_blank" rel="noopener" href="'+u+'"><div class="foto">Foto da mesa</div><div class="qr" data-url="'+u+'"></div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a><button class="baixar" type="button">Baixar QR</button></div>'; } main.innerHTML=h; var qrs=main.querySelectorAll('.qr'); for(var j=0;j<qrs.length;j++){ var u2=qrs[j].getAttribute('data-url'); if(window.QRCode){new QRCode(qrs[j],{text:u2,width:96,height:96,correctLevel:QRCode.CorrectLevel.M});} else{qrs[j].innerHTML='<img alt="QR code mesa" src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data='+encodeURIComponent(u2)+'">';} } }
+function baixar(card){ var mesa=card.getAttribute('data-mesa'),qr=card.querySelector('.qr'),canvas=qr.querySelector('canvas'); if(!canvas){ var img=qr.querySelector('img'); if(img){window.open(img.src,'_blank');} return; } var pad=24,labelH=56,out=document.createElement('canvas'); out.width=canvas.width+pad*2;out.height=canvas.height+pad*2+labelH; var ctx=out.getContext('2d'); ctx.fillStyle='#ffffff';ctx.fillRect(0,0,out.width,out.height); ctx.drawImage(canvas,pad,pad); ctx.fillStyle='#2b2118';ctx.font='bold 28px system-ui,sans-serif';ctx.textAlign='center'; ctx.fillText('Mesa '+mesa,out.width/2,canvas.height+pad+38); var nome='qrcode-mesa-'+mesa+'.png'; function salvarPng(url,revogar){ var a=document.createElement('a');a.href=url;a.download=nome;a.rel='noopener'; document.body.appendChild(a);a.click(); setTimeout(function(){document.body.removeChild(a);if(revogar){URL.revokeObjectURL(url);}},2000); } if(out.toBlob){ out.toBlob(function(blob){ if(!blob){salvarPng(out.toDataURL('image/png'),false);return;} salvarPng(URL.createObjectURL(blob),true); },'image/png'); }else{salvarPng(out.toDataURL('image/png'),false);} }
+function montarSelect(){ var h=''; for(var i=0;i<units.length;i++){ h+='<option value="'+i+'">'+String(units[i].nome).replace(/</g,'&lt;')+'</option>'; } sel.innerHTML=h; sel.value=String(active); nomeIn.value=units[active].nome; zap.value=units[active].numero||''; delBtn.disabled=units.length<=1; }
+function carregar(){ var ok=false; try{ var u=JSON.parse(localStorage.getItem('unidadesBonjour')); if(u&&u.length&&typeof u[0].nome==='string'){ units=u; ok=true; } }catch(e){} if(!ok){ units=[{nome:'Unidade 1',numero:'5531987248809'}]; } try{ var a=parseInt(localStorage.getItem('unidadeAtivaBonjour'),10); if(a>=0&&a<units.length){active=a;} }catch(e){} }
+sel.addEventListener('change',function(){ active=parseInt(sel.value,10)||0; montarSelect(); salvar(); render(); });
+nomeIn.addEventListener('input',function(){ units[active].nome=nomeIn.value; var o=sel.options[active]; if(o){o.textContent=nomeIn.value;} salvar(); });
+zap.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){ units[active].numero=zap.value.replace(/[^\d]/g,''); salvar(); render(); },500); });
+addBtn.addEventListener('click',function(){ units.push({nome:'Unidade '+(units.length+1),numero:units[active].numero||''}); active=units.length-1; montarSelect(); salvar(); render(); });
+delBtn.addEventListener('click',function(){ if(units.length<=1){return;} units.splice(active,1); active=0; montarSelect(); salvar(); render(); });
+main.addEventListener('click',function(e){ var b=e.target.closest?e.target.closest('.baixar'):null; if(b){e.preventDefault();baixar(b.parentNode);} });
+carregar(); montarSelect(); render();
 </script></body></html>
