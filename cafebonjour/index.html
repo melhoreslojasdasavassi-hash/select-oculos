@@ -26,7 +26,7 @@ function link(n,m){return 'https://wa.me/'+n+'?text='+encodeURIComponent('Chaman
 function render(){
   var n=zap.value.replace(/\D/g,''),h='';
   for(var i=1;i<=100;i++){
-    var m=('0'+i).slice(-2),u=link(n,m);
+    var m=(i<10?'0'+i:''+i),u=link(n,m);
     h+='<a class="mesa" target="_blank" rel="noopener" href="'+u+'"><div class="foto">Foto da mesa</div><div class="qr" data-url="'+u+'"></div><div class="nome">Mesa '+m+'</div><div class="btn">Chamar atendimento</div></a>';
   }
   main.innerHTML=h;
