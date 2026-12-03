@@ -1,50 +1,53 @@
 name: diztinta-fotos
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   fotos:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Baixar fotos (paginas dos posts)
+      - name: Baixar fotos
         run: |
-          set -u
-          mkdir -p diztinta/img
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          : > page.html
-          for p in DgLTXXToDm8 DgINdP0oPBW DgFpHX6pTmE DfE8HRjjZUX DfcVSqDuwF8 DeKWChCJb-0 DeKVlRUpwvD DfHga4ozygN Dez6oBJuFOG Df5TshduAYV; do
-            curl -sL -A "$UA" "https://www.instagram.com/p/$p/" >> page.html || true
-            sleep 1
-          done
-          wc -c page.html
-          sed -i 's|\\/|/|g' page.html
-          sed -i 's/\\u0026/\&/g' page.html
-          ids="927818656_18650667697063785 930452750_18650667682063785 918994012_18650055103063785 927040905_18650055100063785 924129013_18650580440063785 921125493_18650580437063785 884845058_18644471446063785 869798453_18640996864063785"
-          n=1
-          for id in $ids; do
-            url=$(grep -o "https://[^\"[:space:]]*${id}[^\"[:space:]]*" page.html | head -1)
-            echo "== $n: $url"
-            if [ -n "$url" ]; then
-              curl -fsSL --retry 2 -A "$UA" -o "diztinta/img/$n.jpg" "$url" || echo "$n falhou"
-            else
-              echo "$n sem url"
-            fi
-            sleep 1
-            n=$((n+1))
-          done
+          python3 - <<'PY'
+          import re, os, time, urllib.request
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+          posts=['DgLTXXToDm8','DgINdP0oPBW','DgFpHX6pTmE','DfE8HRjjZUX','DfcVSqDuwF8','DeKWChCJb-0','DeKVlRUpwvD','DfHga4ozygN','Dez6oBJuFOG','Df5TshduAYV']
+          raw=''
+          for p in posts:
+              try:
+                  req=urllib.request.Request('https://www.instagram.com/p/%s/'%p,headers={'User-Agent':UA})
+                  d=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+                  print(p,'bytes',len(d))
+                  raw+=d
+              except Exception as e:
+                  print(p,'erro',e)
+              time.sleep(1)
+          t=raw.replace('\\u0026','&').replace('\\/','/').replace('%3A%2F%2F','://').replace('%2F','/').replace('%3A',':')
+          urls=[u.split('"')[0] for u in re.findall(r'https://scontent\S+',t)]
+          print('total urls',len(urls))
+          for u in urls[:3]: print('ex',u[:160])
+          m={'1':'927818656_18650667697063785','2':'930452750_18650667682063785','3':'918994012_18650055103063785','4':'927040905_18650055100063785','5':'924129013_18650580440063785','6':'921125493_18650580437063785','7':'884845058_18644471446063785','8':'869798453_18640996864063785'}
+          os.makedirs('diztinta/img',exist_ok=True)
+          for k,mid in m.items():
+              c=[u for u in urls if mid in u]
+              if not c:
+                  print(k,'sem url'); continue
+              try:
+                  req=urllib.request.Request(c[0],headers={'User-Agent':UA})
+                  data=urllib.request.urlopen(req,timeout=30).read()
+                  open('diztinta/img/%s.jpg'%k,'wb').write(data)
+                  print(k,'ok',len(data))
+              except Exception as e:
+                  print(k,'falhou',e)
+              time.sleep(1)
+          PY
           ls -la diztinta/img
-          file diztinta/img/*.jpg || true
-
       - name: Publicar fotos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add diztinta/img
-          git diff --cached --quiet || (git commit -m "diztinta: fotos das peças em img/" && git push)
+          git diff --cached --quiet || (git commit -m "diztinta: fotos das pecas em img/" && git push)
