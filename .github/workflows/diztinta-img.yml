@@ -1,0 +1,36 @@
+name: diztinta-fotos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Baixar fotos das peças
+        run: |
+          mkdir -p diztinta/img
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/1.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/927818656_18650667697063785_717307995914907692_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODQwNTk3NzkxOTc4NTY2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA2My5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=nGn6YVSkSm8Q7kNvwGcZ2uo&_nc_oc=Adop6_yURji_T4M2lAYsJBnPqA29dYcFrpa9aXG7qJ3ghWf4PzeIJTXhVvvh6zYUrl5ocDxGVuHCAlfreodPU91Y&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=jRitMOX4Rct_bqrXVOycTg&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXq3cTeh_T3kFh9HiqW2Xy4lYyV3T1ip7CxaQkQStIBOA&oe=6B175AE3" || echo "1 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/2.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/930452750_18650667682063785_5485390353229400580_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODQwNTk3NjI3NTY0OTE5Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA2My5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=BvjupRJ9GpQQ7kNvwGsIlkQ&_nc_oc=Adq9Mqy8YTPeWEYdpsCbohYUCzGTxtVJxmkDCLW3H1eyBNJyNagmFYsFe6zhhn5DTEYETWvPqrYcb7mwmvdi8awN&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=jRitMOX4Rct_bqrXVOycTg&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUw14NK0g5W2o8EWiwjZN3moviXh3t_7wOgwT0oM_CLCA&oe=6B174934" || echo "2 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/3.jpg "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/918994012_18650055103063785_3905954091147285464_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNjg2MDIzNzU1MDk4NjA1OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ3Ni5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=aVkEKzu_r84Q7kNvwFtjE2K&_nc_oc=Adp-cIYnrln5P7Kpoqs2B5RublR1THWVN6DrR64VqfI-ynfjrYbt5SjsjZA_yzifh1TtLFJb1M6nGa_lPGwr6HY4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=aINS0rTUQlFDReXxUhvZ9Q&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVDUkmDFHlW_y6zd5W6y1mGQEAOwVoVodc8rd7DpeBBSg&oe=6B175330" || echo "3 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/4.jpg "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/927040905_18650055100063785_1721961216989579937_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNjg2MDIzNzYwMTMzODA0Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ3Ni5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=hdfg6BUDHT4Q7kNvwE6-YjF&_nc_oc=AdpaSOVdvZ0ZaQvh83n1A3ICTblwkSKUgmWs4sA8ZzsYVQgRqgkAqN3gSSHvd7ieahuns9ugNAN_PEEw2py60L0u&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=aINS0rTUQlFDReXxUhvZ9Q&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUaVcWHKCMGr9QRibTYoypBih5QF3vQHlLS6qCmQhFfNw&oe=6B17644D" || echo "4 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/5.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/924129013_18650580440063785_7227270067410208560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODM5MzUyMTM1OTQ1OTM0Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTEwMC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=htjw0AcJyzUQ7kNvwGgNX3U&_nc_oc=AdoDgLPdKYpThtzbXvQhd_PsBBp1N3px0vcrKzYEM9SL2S7Usje48t_7dL7mHpsGrGTxwBc_Bq7Aef1DbpZIdkq8&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=jRitMOX4Rct_bqrXVOycTg&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW_wYXWHKJ-XVSMEFoYbAtfWLQ5Na8ghFF2YqQPdSq1pA&oe=6B1758B8" || echo "5 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/6.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/921125493_18650580437063785_960815753921395660_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODM5MzUyMTM2MzA5NTA2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTExMC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=HTSGghwXfEQ7kNvwE7yG9y0&_nc_oc=AdqMTdHxRTgNHWQZDawTJ2yjsXQfpCz1diMy0y-hnw-wK0HI_gh6E_bKm4_0sCVFu7SqfBe1GEYfS4APBY_1TGkX&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=jRitMOX4Rct_bqrXVOycTg&_nc_ss=7d789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXsoAaJz9-f18qdtXN_TAA8S9k8KvYX1LsxCinOWYlJtQ&oe=6B1758B8" || echo "6 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/7.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/884845058_18644471446063785_1545393618013073544_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNTE4NTgwODA0OTQzOTEwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTE3MS5zZHIucmVndWxhcl9waG90by5DMiJ9&_nc_ohc=UYpAByP0IZsQ7kNvwH9t5dB&_nc_oc=AdqZwPtDGDN3QnHgxH_HcT-N6c1a37yeuVxaQbAx08GdauirFn_VtaoS10w_F83qLQ8xtOFIVn_0kUFOKayQMXso&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=760sagxv_5ydhGGErH4RgA&_nc_ss=7d789&_nc_ct=RQgsPBUIFQIlBAAAAA&oh=00_AQU73VSKvCkDlRBrzQrM3srWb9HlfBxcyc-wQKThDVyenA&oe=6B174F79" || echo "7 falhou"
+          curl -fsSL --retry 2 -A "$UA" -o diztinta/img/8.jpg "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/869798453_18640996864063785_356143977072307195_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAxODM0NDg5OTk1ODg4MTI2OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNDcyLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=vQfwNSnmNBAQ7kNvwFji86t&_nc_oc=Ado_UzJyI9C8-IbPvcgB5CZOmib2lNFgAuWhvQnZ4oqBVSztmoZmDo0MPETZrsKsHr7LlvzudcMV7ujIzyupaAff&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=gXccP8p20fPYxRFLXx-3mA&_nc_ss=7d389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUAYksLd8P67D3U8nAy-7hgHLv8Ws6YYon4tMLaunByow&oe=6B1760E4" || echo "8 falhou"
+          ls -la diztinta/img
+          file diztinta/img/*.jpg || true
+
+      - name: Publicar fotos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diztinta/img
+          git diff --cached --quiet || (git commit -m "diztinta: fotos das peças em img/" && git push)
