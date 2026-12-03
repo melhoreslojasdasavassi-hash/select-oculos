@@ -61,8 +61,9 @@
     font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:var(--texto);
   }
   .titulo-cat::after{content:"";display:block;width:34px;height:1px;background:var(--bege);margin:16px auto 0}
-  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:34px}
+  .grade{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:34px}
   .peca{
+    flex:0 1 calc(50% - 15px);max-width:calc(50% - 15px);
     background:var(--papel);border:1px solid var(--areia);border-radius:16px;
     padding:18px 18px 24px;text-align:center;transition:.3s;
   }
@@ -108,7 +109,8 @@
   .credito{margin-top:22px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bege)}
 
   @media (max-width:640px){
-    .grade{grid-template-columns:1fr;gap:24px}
+    .peca{flex:1 1 100%;max-width:100%}
+    .grade{gap:24px}
     .topo{padding:56px 0 36px}
     .compartilhar{top:14px;right:14px;padding:8px 14px;font-size:.7rem}
     .fale{padding:44px 18px}
