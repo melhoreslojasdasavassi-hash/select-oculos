@@ -17,42 +17,43 @@ jobs:
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
           s=requests.Session()
           s.headers.update({'User-Agent':UA,'Accept-Language':'pt-BR,pt;q=0.9,en;q=0.8','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'})
-          try:
-              r=s.get('https://www.instagram.com/',timeout=30)
-              print('home',r.status_code,len(r.text),'cookies',len(s.cookies))
-          except Exception as e:
-              print('home erro',e)
-          posts=['DgLTXXToDm8','DgINdP0oPBW','DgFpHX6pTmE','DfE8HRjjZUX','DfcVSqDuwF8','DeKWChCJb-0','DeKVlRUpwvD','DfHga4ozygN','Dez6oBJuFOG','Df5TshduAYV']
-          raw=''
-          for p in posts:
-              for u in ['https://www.instagram.com/p/%s/'%p,'https://www.instagram.com/p/%s/embed/captioned/'%p]:
-                  try:
-                      r=s.get(u,timeout=30)
-                      print(u,r.status_code,len(r.text))
-                      raw+=r.text
-                  except Exception as e:
-                      print(u,'erro',e)
-                  time.sleep(1)
-          t=raw.replace('\\u0026','&').replace('\\/','/')
-          urls=[u.split('"')[0] for u in re.findall(r'https://scontent\S+',t)]
-          print('total urls',len(urls))
-          if not urls:
-              print('SNIPPET',raw[:500].replace('\n',' '))
-          m={'1':'927818656_18650667697063785','2':'930452750_18650667682063785','3':'918994012_18650055103063785','4':'927040905_18650055100063785','5':'924129013_18650580440063785','6':'921125493_18650580437063785','7':'884845058_18644471446063785','8':'869798453_18640996864063785'}
+          posts={'5':'DfcVSqDuwF8','6':'DeKWChCJb-0'}
           os.makedirs('diztinta/img',exist_ok=True)
-          for k,mid in m.items():
-              if os.path.exists('diztinta/img/%s.jpg'%k):
-                  print(k,'ja existe'); continue
-              c=[u for u in urls if mid in u]
-              if not c:
-                  print(k,'sem url'); continue
-              try:
-                  r=s.get(c[0],timeout=30)
-                  open('diztinta/img/%s.jpg'%k,'wb').write(r.content)
-                  print(k,'ok',len(r.content))
-              except Exception as e:
-                  print(k,'falhou',e)
-              time.sleep(1)
+          for k,sc in posts.items():
+            if os.path.exists('diztinta/img/%s.jpg'%k):
+              print(k,'ja existe'); continue
+            got=False
+            try:
+              r=s.get('https://www.instagram.com/p/%s/media/?size=l'%sc,timeout=30,allow_redirects=True)
+              print(k,'media',r.status_code,(r.headers.get('content-type') or ''),len(r.content))
+              if r.status_code==200 and 'image' in (r.headers.get('content-type') or '') and len(r.content)>20000:
+                open('diztinta/img/%s.jpg'%k,'wb').write(r.content); print(k,'ok media'); got=True
+            except Exception as e: print(k,'media erro',e)
+            if got: continue
+            try:
+              r=s.get('https://api.instagram.com/oembed/?url=https://www.instagram.com/p/%s/'%sc,timeout=30)
+              print(k,'oembed',r.status_code,r.text[:200])
+              if r.status_code==200:
+                u=r.json().get('thumbnail_url')
+                if u:
+                  rr=s.get(u,timeout=30)
+                  print(k,'oembed img',rr.status_code,len(rr.content))
+                  if rr.status_code==200 and len(rr.content)>20000:
+                    open('diztinta/img/%s.jpg'%k,'wb').write(rr.content); print(k,'ok oembed'); got=True
+            except Exception as e: print(k,'oembed erro',e)
+            if got: continue
+            try:
+              r=s.get('https://www.instagram.com/p/%s/'%sc,timeout=30)
+              m=re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"',r.text)
+              print(k,'og',r.status_code,bool(m))
+              if m:
+                u=m.group(1).replace('&amp;','&')
+                rr=s.get(u,timeout=30)
+                print(k,'og img',rr.status_code,len(rr.content))
+                if rr.status_code==200 and len(rr.content)>20000:
+                  open('diztinta/img/%s.jpg'%k,'wb').write(rr.content); print(k,'ok og'); got=True
+            except Exception as e: print(k,'og erro',e)
+            time.sleep(1)
           PY
           ls -la diztinta/img
       - name: Publicar fotos
@@ -60,4 +61,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add diztinta/img
-          git diff --cached --quiet || (git commit -m "diztinta: fotos das pecas em img/" && git push)
+          git diff --cached --quiet || (git commit -m "diztinta: fotos 5 e 6 em img/" && git push)
