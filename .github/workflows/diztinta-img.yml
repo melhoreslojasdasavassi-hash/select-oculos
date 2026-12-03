@@ -13,12 +13,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Baixar fotos (URLs novas do perfil)
+      - name: Baixar fotos (paginas dos posts)
         run: |
           set -u
           mkdir -p diztinta/img
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          curl -sL -A "$UA" "https://www.instagram.com/diztintaloja/" -o page.html
+          : > page.html
+          for p in DgLTXXToDm8 DgINdP0oPBW DgFpHX6pTmE DfE8HRjjZUX DfcVSqDuwF8 DeKWChCJb-0 DeKVlRUpwvD DfHga4ozygN Dez6oBJuFOG Df5TshduAYV; do
+            curl -sL -A "$UA" "https://www.instagram.com/p/$p/" >> page.html || true
+            sleep 1
+          done
           wc -c page.html
           sed -i 's|\\/|/|g' page.html
           sed -i 's/\\u0026/\&/g' page.html
