@@ -1,0 +1,47 @@
+name: bella-rocca fotos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar fotos do Instagram
+        run: |
+          python3 - <<'PY'
+          import urllib.request, os, time
+          posts = {
+              'noronha': 'DfKU8i-BsBQ',
+              'bata-paula': 'DfFmDxNIMoZ',
+              'regata-carol': 'DfUvzdZBEAg',
+              'pantalona-nina': 'DfHw0YsoIqP',
+              'conjunto-mel': 'DewfW4_IPRX',
+          }
+          os.makedirs('bella-rocca/img', exist_ok=True)
+          ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+          for nome, code in posts.items():
+              ok = False
+              for tent in range(4):
+                  try:
+                      req = urllib.request.Request('https://www.instagram.com/p/%s/media/?size=l' % code, headers={'User-Agent': ua})
+                      data = urllib.request.urlopen(req, timeout=40).read()
+                      if len(data) > 20000:
+                          open('bella-rocca/img/%s.jpg' % nome, 'wb').write(data)
+                          print(nome, 'ok', len(data))
+                          ok = True
+                          break
+                  except Exception as e:
+                      print(nome, 'erro', e)
+                  time.sleep(3)
+              if not ok:
+                  print(nome, 'FALHOU')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add bella-rocca/img
+          git commit -m "bella-rocca: fotos das pecas em img/" || echo "nada para commitar"
+          git push
