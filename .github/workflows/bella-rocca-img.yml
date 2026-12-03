@@ -18,6 +18,11 @@ jobs:
               'regata-carol': 'DfUvzdZBEAg',
               'pantalona-nina': 'DfHw0YsoIqP',
               'conjunto-mel': 'DewfW4_IPRX',
+              'blusa-michelle': 'DgdQ_oqpc5I',
+              'saia-bia': 'Dgav06SINn_',
+              'cropped-catarina': 'DMqShqwOst8',
+              'bones': 'DfUnUWWhaVu',
+              'canga': 'De12lykoO3W',
           }
           os.makedirs('bella-rocca/img', exist_ok=True)
           ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
