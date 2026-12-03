@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Rocca — Savassi · Belo Horizonte</title>
+<meta name="description" content="Bella Rocca — boutique de moda feminina na Savassi, Belo Horizonte. Rua Antônio de Albuquerque, 603.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fundo:#FBF8F3;
+    --papel:#FFFFFF;
+    --areia:#EFE6D8;
+    --bege:#C9B08C;
+    --marrom:#8A7657;
+    --texto:#4C4437;
+    --suave:#8C8375;
+    --verde:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:300;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  /* TOPO */
+  .topo{position:relative;text-align:center;padding:64px 0 44px;border-bottom:1px solid var(--areia)}
+  .compartilhar{
+    position:absolute;top:22px;right:24px;
+    background:transparent;border:1px solid var(--bege);color:var(--marrom);
+    font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:9px 18px;border-radius:40px;cursor:pointer;transition:.25s;
+  }
+  .compartilhar:hover{background:var(--areia);color:var(--texto)}
+  .marca{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:clamp(2.6rem,7vw,4.2rem);
+    font-weight:500;letter-spacing:.06em;line-height:1.05;color:var(--texto);
+  }
+  .subtitulo{
+    margin-top:10px;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--marrom);
+  }
+  .linha-fina{width:52px;height:1px;background:var(--bege);margin:26px auto}
+  .info{font-size:.95rem;color:var(--suave);line-height:1.9}
+  .info strong{font-weight:400;color:var(--texto)}
+
+  /* SEÇÕES */
+  section.categoria{padding:56px 0 8px}
+  .titulo-cat{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:clamp(1.5rem,3.4vw,2rem);
+    font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:var(--texto);
+  }
+  .titulo-cat::after{content:"";display:block;width:34px;height:1px;background:var(--bege);margin:16px auto 0}
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:34px}
+  .peca{
+    background:var(--papel);border:1px solid var(--areia);border-radius:16px;
+    padding:18px 18px 24px;text-align:center;transition:.3s;
+  }
+  .peca:hover{box-shadow:0 14px 34px rgba(140,118,87,.10);transform:translateY(-2px)}
+  .peca-foto{display:block;overflow:hidden;border-radius:10px;background:var(--areia)}
+  .peca-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:.5s}
+  .peca:hover .peca-foto img{transform:scale(1.03)}
+  .peca h3{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:1.45rem;font-weight:500;margin-top:18px;letter-spacing:.02em;
+  }
+  .peca h3 a:hover{color:var(--marrom)}
+  .preco{margin-top:6px;font-size:1rem;font-weight:400;color:var(--marrom);letter-spacing:.04em}
+  .tamanhos{margin-top:4px;font-size:.82rem;color:var(--suave);letter-spacing:.06em}
+  .zap{
+    display:inline-block;margin-top:16px;background:var(--verde);color:#fff;
+    font-size:.82rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+    padding:11px 26px;border-radius:40px;transition:.25s;
+  }
+  .zap:hover{filter:brightness(.94)}
+
+  /* FALE COM A GENTE */
+  .fale{
+    margin:70px 0 0;padding:56px 24px;text-align:center;
+    background:var(--areia);border-radius:20px;
+  }
+  .fale h2{
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.1rem);
+    font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .fale p{margin-top:12px;color:var(--suave);font-size:.95rem}
+  .qr{margin:26px auto 0;display:block;width:220px;height:220px;background:#fff;padding:10px;border-radius:12px}
+  .zap-grande{
+    display:inline-block;margin-top:26px;background:var(--verde);color:#fff;
+    font-size:.9rem;letter-spacing:.08em;padding:15px 34px;border-radius:40px;transition:.25s;
+  }
+  .zap-grande:hover{filter:brightness(.94)}
+
+  /* RODAPÉ */
+  footer{margin-top:64px;padding:44px 0 54px;border-top:1px solid var(--areia);text-align:center}
+  .rodape-nome{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;letter-spacing:.1em}
+  .rodape-info{margin-top:10px;font-size:.88rem;color:var(--suave);line-height:1.9}
+  .credito{margin-top:22px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bege)}
+
+  @media (max-width:640px){
+    .grade{grid-template-columns:1fr;gap:24px}
+    .topo{padding:56px 0 36px}
+    .compartilhar{top:14px;right:14px;padding:8px 14px;font-size:.7rem}
+    .fale{padding:44px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <button class="compartilhar" id="compartilhar" type="button">Compartilhar</button>
+  <div class="container">
+    <h1 class="marca">Bella Rocca</h1>
+    <p class="subtitulo">Savassi · Belo Horizonte</p>
+    <div class="linha-fina"></div>
+    <p class="info">
+      <strong>Rua Antônio de Albuquerque, 603 — Savassi, BH</strong><br>
+      Seg a sex 10h às 19h · Sáb 9h às 15h
+    </p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- VESTIDOS -->
+  <section class="categoria" id="vestidos">
+    <h2 class="titulo-cat">Vestidos</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 269,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/noronha.jpg" alt="Vestido Noronha">
+        </a>
+        <h3><a href="https://www.instagram.com/reel/DfKU8i-BsBQ/" target="_blank" rel="noopener">Vestido Noronha</a></h3>
+        <p class="preco">R$ 269,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Vestido%20Noronha" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLUSAS -->
+  <section class="categoria" id="blusas">
+    <h2 class="titulo-cat">Blusas</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 99,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/bata-paula.jpg" alt="Bata Paula">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DfFmDxNIMoZ/" target="_blank" rel="noopener">Bata Paula</a></h3>
+        <p class="preco">R$ 99,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Bata%20Paula" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+      <article class="peca" data-preco="R$ 149,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/regata-carol.jpg" alt="Regata Carol">
+        </a>
+        <h3><a href="https://www.instagram.com/reel/DfUvzdZBEAg/" target="_blank" rel="noopener">Regata Carol</a></h3>
+        <p class="preco">R$ 149,90</p>
+        <p class="tamanhos">Tamanhos: P, M e G</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Regata%20Carol" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+      <article class="peca" data-preco="R$ 149,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/blusa-michelle.jpg" alt="Blusa Michelle">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DgdQ_oqpc5I/" target="_blank" rel="noopener">Blusa Michelle</a></h3>
+        <p class="preco">R$ 149,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Blusa%20Michelle" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CROPPEDS -->
+  <section class="categoria" id="croppeds">
+    <h2 class="titulo-cat">Croppeds</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 99,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/cropped-catarina.jpg" alt="Cropped Catarina">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DMqShqwOst8/" target="_blank" rel="noopener">Cropped Catarina</a></h3>
+        <p class="preco">R$ 99,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Cropped%20Catarina" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CALÇAS -->
+  <section class="categoria" id="calcas">
+    <h2 class="titulo-cat">Calças</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 189,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/pantalona-nina.jpg" alt="Pantalona Nina">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DfHw0YsoIqP/" target="_blank" rel="noopener">Pantalona Nina</a></h3>
+        <p class="preco">R$ 189,90</p>
+        <p class="tamanhos">Tamanhos: P ao GG</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pantalona%20Nina" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SAIAS -->
+  <section class="categoria" id="saias">
+    <h2 class="titulo-cat">Saias</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 179,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/saia-bia.jpg" alt="Saia Bia">
+        </a>
+        <h3><a href="https://www.instagram.com/p/Dgav06SINn_/" target="_blank" rel="noopener">Saia Bia</a></h3>
+        <p class="preco">R$ 179,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Saia%20Bia" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONJUNTOS -->
+  <section class="categoria" id="conjuntos">
+    <h2 class="titulo-cat">Conjuntos</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 149,90 cada">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/conjunto-mel.jpg" alt="Blusa Mel + Short saia Mel">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DewfW4_IPRX/" target="_blank" rel="noopener">Blusa Mel + Short saia Mel</a></h3>
+        <p class="preco">R$ 149,90 cada</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Blusa%20Mel%20%2B%20Short%20saia%20Mel" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACESSÓRIOS -->
+  <section class="categoria" id="acessorios">
+    <h2 class="titulo-cat">Acessórios</h2>
+    <div class="grade">
+      <article class="peca" data-preco="R$ 119,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/bones.jpg" alt="Bonés Bella Rocca">
+        </a>
+        <h3><a href="https://www.instagram.com/p/DfUnUWWhaVu/" target="_blank" rel="noopener">Bonés Bella Rocca</a></h3>
+        <p class="preco">R$ 119,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Bon%C3%A9s%20Bella%20Rocca" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+      <article class="peca" data-preco="R$ 149,90">
+        <a class="peca-foto" href="https://www.instagram.com/bella_rocca/" target="_blank" rel="noopener">
+          <img src="img/canga.jpg" alt="Canga Caraiva">
+        </a>
+        <h3><a href="https://www.instagram.com/p/De12lykoO3W/" target="_blank" rel="noopener">Canga Caraiva</a></h3>
+        <p class="preco">R$ 149,90</p>
+        <a class="zap" href="https://wa.me/553171623626?text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Canga%20Caraiva" target="_blank" rel="noopener">Tenho interesse</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FALE COM A GENTE -->
+  <section class="fale" id="fale">
+    <h2>Fale com a gente</h2>
+    <p>Aponte a câmera do celular para o código e abra a vitrine da Bella Rocca.</p>
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fmelhoreslojasdasavassi-hash.github.io%2Fselect-oculos%2Fbella-rocca%2Findex.html" width="220" height="220" alt="QR code da vitrine da Bella Rocca">
+    <br>
+    <a class="zap-grande" href="https://wa.me/553171623626" target="_blank" rel="noopener">Fale com a gente pelo WhatsApp</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="rodape-nome">Bella Rocca</p>
+    <p class="rodape-info">
+      Rua Antônio de Albuquerque, 603 — Savassi, BH<br>
+      Seg a sex 10h às 19h · Sáb 9h às 15h
+    </p>
+    <p class="credito">Melhores Lojas da Savassi</p>
+  </div>
+</footer>
+
+<script>
+  // Botão Compartilhar: usa navigator.share; se não existir, copia o link.
+  (function(){
+    var btn = document.getElementById('compartilhar');
+    if(!btn) return;
+    var textoOriginal = btn.textContent;
+    btn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.share){
+        navigator.share({title:'Bella Rocca', text:'Bella Rocca — Savassi · Belo Horizonte', url:url}).catch(function(){});
+        return;
+      }
+      function copiou(){
+        btn.textContent = 'Link copiado!';
+        setTimeout(function(){ btn.textContent = textoOriginal; }, 2200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(copiou).catch(function(){ window.prompt('Copie o link:', url); });
+      } else {
+        var campo = document.createElement('textarea');
+        campo.value = url; document.body.appendChild(campo); campo.select();
+        try{ document.execCommand('copy'); copiou(); }catch(e){ window.prompt('Copie o link:', url); }
+        document.body.removeChild(campo);
+      }
+    });
+  })();
+
+  // Preço opcional: sem preço, o botão passa a ser "Perguntar o preço".
+  (function(){
+    document.querySelectorAll('.peca').forEach(function(peca){
+      var preco = peca.querySelector('.preco');
+      var zap = peca.querySelector('.zap');
+      if(!zap) return;
+      var temPreco = preco && preco.textContent.trim() !== '';
+      if(!temPreco){
+        if(preco) preco.remove();
+        zap.textContent = 'Perguntar o preço';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
