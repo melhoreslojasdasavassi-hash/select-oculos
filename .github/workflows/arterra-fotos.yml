@@ -1,0 +1,65 @@
+name: fotos-arterra
+on:
+  push:
+    paths:
+      - ".github/workflows/arterra-fotos.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar fotos
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, urllib.request
+
+          posts = {
+              1: "DgWTxrkuqTu",
+              2: "DgWGi1iOplr",
+              3: "DgWGbl8u_Bq",
+              4: "DgWGaGkOytt",
+              5: "DgWEYqLO1pr",
+              6: "DgWDoipu3sj",
+              7: "DgWDmgcO6Lj",
+          }
+          os.makedirs("arterra/img", exist_ok=True)
+          hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"}
+          ok = True
+          for n, pid in posts.items():
+              try:
+                  req = urllib.request.Request("https://www.instagram.com/p/%s/media/?size=l" % pid, headers=hdr)
+                  data = urllib.request.urlopen(req, timeout=60).read()
+                  if not data.startswith(b"\xff\xd8"):
+                      raise RuntimeError("nao e JPEG: %r" % data[:60])
+              except Exception as e:
+                  print("fallback og:image %s (%s)" % (pid, e))
+                  try:
+                      page = "https://www.instagram.com/p/%s/" % pid
+                      html = urllib.request.urlopen(urllib.request.Request(page, headers=hdr), timeout=30).read().decode("utf-8", "ignore")
+                      m = re.search(r'property="og:image"\s+content="([^"]+)"', html) or re.search(r'content="([^"]+)"\s+property="og:image"', html)
+                      if not m:
+                          raise RuntimeError("sem og:image")
+                      img = m.group(1).replace("&amp;", "&")
+                      data = urllib.request.urlopen(urllib.request.Request(img, headers=hdr), timeout=60).read()
+                      if not data.startswith(b"\xff\xd8"):
+                          raise RuntimeError("nao e JPEG: %r" % data[:60])
+                  except Exception as e2:
+                      print("FALHOU %s %s: %s" % (n, pid, e2))
+                      ok = False
+                      continue
+              with open("arterra/img/%d.jpg" % n, "wb") as f:
+                  f.write(data)
+              print("%d.jpg %s %d bytes" % (n, pid, len(data)))
+          if not ok:
+              sys.exit(1)
+          PY
+      - name: Publicar
+        run: |
+          git config user.name "arterra-fotos"
+          git config user.email "actions@users.noreply.github.com"
+          git add arterra/img
+          git commit -m "Adiciona fotos das peças ArTerra (1 a 7)" || echo "sem mudanças"
+          git push
