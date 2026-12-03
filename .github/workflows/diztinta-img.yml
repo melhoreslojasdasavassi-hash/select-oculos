@@ -17,21 +17,23 @@ jobs:
           posts=['DgLTXXToDm8','DgINdP0oPBW','DgFpHX6pTmE','DfE8HRjjZUX','DfcVSqDuwF8','DeKWChCJb-0','DeKVlRUpwvD','DfHga4ozygN','Dez6oBJuFOG','Df5TshduAYV']
           raw=''
           for p in posts:
-              try:
-                  req=urllib.request.Request('https://www.instagram.com/p/%s/'%p,headers={'User-Agent':UA})
-                  d=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
-                  print(p,'bytes',len(d))
-                  raw+=d
-              except Exception as e:
-                  print(p,'erro',e)
-              time.sleep(1)
+              for u in ['https://www.instagram.com/p/%s/'%p,'https://www.instagram.com/p/%s/embed/captioned/'%p]:
+                  try:
+                      req=urllib.request.Request(u,headers={'User-Agent':UA,'Accept-Language':'pt-BR,pt;q=0.9'})
+                      d=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+                      print(u,'bytes',len(d))
+                      raw+=d
+                  except Exception as e:
+                      print(u,'erro',e)
+                  time.sleep(1)
           t=raw.replace('\\u0026','&').replace('\\/','/').replace('%3A%2F%2F','://').replace('%2F','/').replace('%3A',':')
           urls=[u.split('"')[0] for u in re.findall(r'https://scontent\S+',t)]
           print('total urls',len(urls))
-          for u in urls[:3]: print('ex',u[:160])
           m={'1':'927818656_18650667697063785','2':'930452750_18650667682063785','3':'918994012_18650055103063785','4':'927040905_18650055100063785','5':'924129013_18650580440063785','6':'921125493_18650580437063785','7':'884845058_18644471446063785','8':'869798453_18640996864063785'}
           os.makedirs('diztinta/img',exist_ok=True)
           for k,mid in m.items():
+              if os.path.exists('diztinta/img/%s.jpg'%k):
+                  print(k,'ja existe'); continue
               c=[u for u in urls if mid in u]
               if not c:
                   print(k,'sem url'); continue
