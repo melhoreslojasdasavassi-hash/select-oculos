@@ -3,242 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIZTINTA — Moda autoral e desconstruída na Savassi, BH</title>
-<meta name="description" content="DIZTINTA, antiga Elvira Matilde: moda diferente e desconstruída, há mais de 27 anos no coração da Savassi, Belo Horizonte.">
+<title>DIZTINTA · Moda autoral na Savassi</title>
 <style>
-:root{--bg:#0d0d0d;--bg2:#151514;--fg:#f2f0ec;--mut:#9a9a94;--line:#282826;--wa:#25d366;--wa-d:#1ebe5a}
+:root{--bg:#0f0e0d;--card:#1a1817;--line:#2c2926;--txt:#f3ede4;--mut:#a89f94;--accent:#c9a227;--wa:#25d366}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{font-weight:800;letter-spacing:.28em;font-size:.95rem;text-transform:uppercase;text-decoration:none}
-.nav-links{display:flex;gap:22px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.nav-links a{text-decoration:none}
-.nav-links a:hover{color:var(--fg)}
-.share{border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:999px;cursor:pointer}
-.share:hover{border-color:#555}
-.hero{padding:88px 0 64px;text-align:center;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin:0 0 24px}
-h1{font-size:clamp(2.6rem,9vw,5rem);letter-spacing:.14em;margin:0 0 20px;font-weight:800;text-transform:uppercase;line-height:1}
-.tag{max-width:580px;margin:0 auto 30px;color:#cfcdc7;font-size:1.02rem;line-height:1.65}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid transparent}
-.btn-wa{background:var(--wa);color:#06240f}
-.btn-wa:hover{background:var(--wa-d)}
-.btn-ghost{border-color:#3a3a37;color:var(--fg)}
-.btn-ghost:hover{border-color:#6a6a64}
-.facts{margin:34px 0 0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.facts span{margin:0 10px}
-section{padding:64px 0}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:14px}
-h2{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;margin:0;font-weight:700}
-.sec-head p{margin:0;font-size:.78rem;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:#1b1b1a}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.card .ph:hover img{transform:scale(1.04)}
-.card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
-.cat{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
-.name{font-size:.97rem;font-weight:600;line-height:1.35;margin:0}
-.tam{font-size:.72rem;color:var(--mut);letter-spacing:.08em;margin:0}
-.price{font-size:.95rem;margin:0}
-.price .old{color:var(--mut);text-decoration:line-through;margin-right:8px;font-size:.84rem}
-.price .now{font-weight:700}
-.price .ask{color:var(--mut);font-size:.84rem}
-.card .btn-wa{margin-top:auto;text-align:center;font-size:.7rem;padding:12px 12px}
-.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about p{max-width:700px;color:#cfcdc7;line-height:1.75;margin:0 0 14px}
-.about p:last-child{margin-bottom:0}
-.contact{text-align:center}
-.qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:6px;display:inline-block}
-.qr img{width:100%;height:100%;display:block}
-.contact p{max-width:520px;margin:0 auto;color:#cfcdc7;line-height:1.7}
-.contact .btn-wa{margin-top:24px}
-footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#f2f0ec;color:#0d0d0d;padding:12px 20px;border-radius:999px;font-size:.8rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){.nav-links{display:none}.hero{padding:60px 0 48px}section{padding:48px 0}}
+header{padding:56px 0 34px;text-align:center;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(34px,7vw,58px);letter-spacing:.22em;margin:0 0 10px;font-weight:600}
+.tag{color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font-family:inherit}
+.btn.wa{background:var(--wa);color:#06240f;border-color:var(--wa)}
+section{padding:46px 0 6px}
+h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 22px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#221f1d}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:16px;font-weight:600;margin:0}
+.price{font-size:14px;color:var(--mut)}
+.price b{color:var(--txt);font-size:18px}
+.sizes{font-size:13px;color:var(--mut)}
+.card .btn{margin-top:12px}
+footer{margin-top:54px;padding:48px 0 64px;border-top:1px solid var(--line);text-align:center}
+footer h3{font-size:22px;margin:0 0 8px}
+footer p{color:var(--mut);font-size:14px;margin:0 0 22px}
+.qr{background:#fff;padding:10px;border-radius:12px;display:inline-block;margin-bottom:22px}
+.qr img{display:block;width:220px;height:220px}
+.note{color:var(--mut);font-size:12px;margin-top:30px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#f3ede4;color:#0f0e0d;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body id="topo">
+<body>
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#topo">DIZTINTA</a>
-    <nav class="nav-links">
-      <a href="#pecas">Peças</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-    </nav>
-    <button class="share" id="share" type="button">Compartilhar</button>
-  </div>
+<div class="wrap">
+<h1>DIZTINTA</h1>
+<div class="tag">Moda autoral · Savassi, Belo Horizonte</div>
+<div class="actions">
+<button class="btn" onclick="share()">Compartilhar</button>
+<a class="btn wa" href="https://wa.me/5531984002277" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</div>
 </header>
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Moda autoral · Savassi, Belo Horizonte</p>
-      <h1>DIZTINTA</h1>
-      <p class="tag">Moda diferente e desconstruída para quem gosta de viver com autenticidade. Antiga Elvira Matilde, há mais de 27 anos no coração da Savassi.</p>
-      <div class="btns">
-        <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20as%20pe%C3%A7as" target="_blank" rel="noopener">Falar no WhatsApp</a>
-        <a class="btn btn-ghost" href="#pecas">Ver as peças</a>
-      </div>
-      <p class="facts"><span>Peças autorais</span>·<span>Savassi · BH</span>·<span>Atendimento pelo WhatsApp</span></p>
-    </div>
-  </section>
-
-  <section id="pecas">
-    <div class="wrap">
-      <div class="sec-head"><h2>Peças</h2><p>Seleção do feed · toque na foto para ver no Instagram</p></div>
-      <div class="grid">
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/1.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/927818656_18650667697063785_717307995914907692_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzODQwNTk3NzkxOTc4NTY2MQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA2My5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=nGn6YVSkSm8Q7kNvwGcZ2uo&amp;_nc_oc=Adop6_yURji_T4M2lAYsJBnPqA29dYcFrpa9aXG7qJ3ghWf4PzeIJTXhVvvh6zYUrl5ocDxGVuHCAlfreodPU91Y&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=jRitMOX4Rct_bqrXVOycTg&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQXq3cTeh_T3kFh9HiqW2Xy4lYyV3T1ip7CxaQkQStIBOA&amp;oe=6B175AE3'" alt="Vestido creme com manga cascata — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Vestido</span>
-            <p class="name">Vestido Creme Manga Cascata</p>
-            <p class="tam">Tamanho P</p>
-            <p class="price"><span class="old">R$ 255</span><span class="now">R$ 128</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Vestido%20Creme%20Manga%20Cascata" target="_blank" rel="noopener">Tenho interesse</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/2.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/930452750_18650667682063785_5485390353229400580_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzODQwNTk3NjI3NTY0OTE5Ng%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA2My5zZHIucmVndWxhcl9waG90by5DMyJ9&amp;_nc_ohc=BvjupRJ9GpQQ7kNvwGsIlkQ&amp;_nc_oc=Adq9Mqy8YTPeWEYdpsCbohYUCzGTxtVJxmkDCLW3H1eyBNJyNagmFYsFe6zhhn5DTEYETWvPqrYcb7mwmvdi8awN&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=jRitMOX4Rct_bqrXVOycTg&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQUw14NK0g5W2o8EWiwjZN3moviXh3t_7wOgwT0oM_CLCA&amp;oe=6B174934'" alt="Vestido longo azul — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Vestido</span>
-            <p class="name">Vestido Longo Azul</p>
-            <p class="tam">Tamanho P</p>
-            <p class="price"><span class="ask">Pergunte o preço pelo WhatsApp</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Vestido%20Longo%20Azul" target="_blank" rel="noopener">Perguntar o preço</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/3.jpg" onerror="this.onerror=null;this.src='https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/918994012_18650055103063785_3905954091147285464_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzNjg2MDIzNzU1MDk4NjA1OA%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ3Ni5zZHIucmVndWxhcl9waG90by5DMyJ9&amp;_nc_ohc=aVkEKzu_r84Q7kNvwFtjE2K&amp;_nc_oc=Adp-cIYnrln5P7Kpoqs2B5RublR1THWVN6DrR64VqfI-ynfjrYbt5SjsjZA_yzifh1TtLFJb1M6nGa_lPGwr6HY4&amp;_nc_zt=23&amp;_nc_ht=scontent-atl3-1.cdninstagram.com&amp;_nc_gid=aINS0rTUQlFDReXxUhvZ9Q&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQVDUkmDFHlW_y6zd5W6y1mGQEAOwVoVodc8rd7DpeBBSg&amp;oe=6B175330'" alt="Blusa canelada marrom — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Blusa</span>
-            <p class="name">Blusa Canelada Marrom</p>
-            <p class="tam">Tamanho 38</p>
-            <p class="price"><span class="old">R$ 349</span><span class="now">R$ 175</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Blusa%20Canelada%20Marrom" target="_blank" rel="noopener">Tenho interesse</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/4.jpg" onerror="this.onerror=null;this.src='https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/927040905_18650055100063785_1721961216989579937_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzNjg2MDIzNzYwMTMzODA0Mg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ3Ni5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=hdfg6BUDHT4Q7kNvwE6-YjF&amp;_nc_oc=AdpaSOVdvZ0ZaQvh83n1A3ICTblwkSKUgmWs4sA8ZzsYVQgRqgkAqN3gSSHvd7ieahuns9ugNAN_PEEw2py60L0u&amp;_nc_zt=23&amp;_nc_ht=scontent-atl3-1.cdninstagram.com&amp;_nc_gid=aINS0rTUQlFDReXxUhvZ9Q&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQUaVcWHKCMGr9QRibTYoypBih5QF3vQHlLS6qCmQhFfNw&amp;oe=6B17644D'" alt="Blusa floral — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Blusa</span>
-            <p class="name">Blusa Floral</p>
-            <p class="tam">Tamanhos P e XG</p>
-            <p class="price"><span class="ask">Pergunte o preço pelo WhatsApp</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Blusa%20Floral" target="_blank" rel="noopener">Perguntar o preço</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/5.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/924129013_18650580440063785_7227270067410208560_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzODM5MzUyMTM1OTQ1OTM0Mg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTEwMC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=htjw0AcJyzUQ7kNvwGgNX3U&amp;_nc_oc=AdoDgLPdKYpThtzbXvQhd_PsBBp1N3px0vcrKzYEM9SL2S7Usje48t_7dL7mHpsGrGTxwBc_Bq7Aef1DbpZIdkq8&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=jRitMOX4Rct_bqrXVOycTg&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQW_wYXWHKJ-XVSMEFoYbAtfWLQ5Na8ghFF2YqQPdSq1pA&amp;oe=6B1758B8'" alt="Calça com estampa de losangos terracota — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Calça</span>
-            <p class="name">Calça Losangos Terracota</p>
-            <p class="tam">Tamanho G</p>
-            <p class="price"><span class="old">R$ 399</span><span class="now">R$ 200</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Cal%C3%A7a%20Losangos%20Terracota" target="_blank" rel="noopener">Tenho interesse</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/6.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/921125493_18650580437063785_960815753921395660_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzODM5MzUyMTM2MzA5NTA2MQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTExMC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=HTSGghwXfEQ7kNvwE7yG9y0&amp;_nc_oc=AdqMTdHxRTgNHWQZDawTJ2yjsXQfpCz1diMy0y-hnw-wK0HI_gh6E_bKm4_0sCVFu7SqfBe1GEYfS4APBY_1TGkX&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=jRitMOX4Rct_bqrXVOycTg&amp;_nc_ss=7d789&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQXsoAaJz9-f18qdtXN_TAA8S9k8KvYX1LsxCinOWYlJtQ&amp;oe=6B1758B8'" alt="Calça listrada — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Calça</span>
-            <p class="name">Calça Listrada</p>
-            <p class="tam">Tamanho XG</p>
-            <p class="price"><span class="ask">Pergunte o preço pelo WhatsApp</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Cal%C3%A7a%20Listrada" target="_blank" rel="noopener">Perguntar o preço</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/7.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/884845058_18644471446063785_1545393618013073544_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAyNTE4NTgwODA0OTQzOTEwMA%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTE3MS5zZHIucmVndWxhcl9waG90by5DMiJ9&amp;_nc_ohc=UYpAByP0IZsQ7kNvwH9t5dB&amp;_nc_oc=AdqZwPtDGDN3QnHgxH_HcT-N6c1a37yeuVxaQbAx08GdauirFn_VtaoS10w_F83qLQ8xtOFIVn_0kUFOKayQMXso&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=760sagxv_5ydhGGErH4RgA&amp;_nc_ss=7d789&amp;_nc_ct=RQgsPBUIFQIlBAAAAA&amp;oh=00_AQU73VSKvCkDlRBrzQrM3srWb9HlfBxcyc-wQKThDVyenA&amp;oe=6B174F79'" alt="Brincos alongados — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Acessório</span>
-            <p class="name">Brincos Alongados</p>
-            <p class="tam">Peça única</p>
-            <p class="price"><span class="ask">Pergunte o preço pelo WhatsApp</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Brincos%20Alongados" target="_blank" rel="noopener">Perguntar o preço</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <a class="ph" href="https://www.instagram.com/diztintaloja/" target="_blank" rel="noopener"><img src="img/8.jpg" onerror="this.onerror=null;this.src='https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/869798453_18640996864063785_356143977072307195_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAxODM0NDg5OTk1ODg4MTI2OQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNDcyLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&amp;_nc_ohc=vQfwNSnmNBAQ7kNvwFji86t&amp;_nc_oc=Ado_UzJyI9C8-IbPvcgB5CZOmib2lNFgAuWhvQnZ4oqBVSztmoZmDo0MPETZrsKsHr7LlvzudcMV7ujIzyupaAff&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=gXccP8p20fPYxRFLXx-3mA&amp;_nc_ss=7d389&amp;_nc_ct=RQosPBUIFQIlBAAAAA&amp;oh=00_AQUAYksLd8P67D3U8nAy-7hgHLv8Ws6YYon4tMLaunByow&amp;oe=6B1760E4'" alt="Presilha de cabelo autoral — DIZTINTA" loading="lazy"></a>
-          <div class="body">
-            <span class="cat">Acessório</span>
-            <p class="name">Presilha de Cabelo Autoral</p>
-            <p class="tam">Peça única</p>
-            <p class="price"><span class="ask">Pergunte o preço pelo WhatsApp</span></p>
-            <a class="btn btn-wa" href="https://wa.me/5531984002277?text=Oi!%20Vim%20pelo%20site%20da%20DIZTINTA%20e%20quero%20saber%20mais%20sobre%20a%20pe%C3%A7a%20Presilha%20de%20Cabelo%20Autoral" target="_blank" rel="noopener">Perguntar o preço</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre" class="about">
-    <div class="wrap">
-      <div class="sec-head"><h2>Sobre a DIZTINTA</h2></div>
-      <p>Antiga Elvira Matilde, a DIZTINTA é uma loja de moda autoral no coração da Savassi, em Belo Horizonte, há mais de 27 anos. Peças escolhidas uma a uma, de marcas independentes e de designers que pensam a roupa fora do óbvio.</p>
-      <p>Moda diferente e desconstruída, para quem gosta de viver com autenticidade: caimentos inesperados, tecidos com história e aquele detalhe que muda o look inteiro.</p>
-    </div>
-  </section>
-
-  <section id="contato">
-    <div class="wrap contact">
-      <div class="sec-head"><h2>Fale com a gente</h2></div>
-      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=0&amp;data=https%3A%2F%2Fmelhoreslojasdasavassi-hash.github.io%2Fselect-oculos%2Fdiztinta%2F" alt="QR code da vitrine da DIZTINTA" width="220" height="220" loading="lazy"></div>
-      <p>Aponte a câmera do celular para o QR code e abra esta vitrine no seu telefone. Para falar direto com a loja, é só chamar no WhatsApp.</p>
-      <a class="btn btn-wa" href="https://wa.me/5531984002277" target="_blank" rel="noopener">Fale com a gente pelo WhatsApp</a>
-    </div>
-  </section>
+<main class="wrap">
+<section>
+<h2>Vestidos</h2>
+<div class="grid">
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DgLTXXToDm8/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DgLTXXToDm8/media/?size=l" alt="Vestido longo estampado verde e azul"></a>
+<div class="body">
+<h3 class="name">Vestido longo estampado verde/azul</h3>
+<div class="price">de R$ 399 por <b>R$ 200</b></div>
+<div class="sizes">Tamanhos: P, M, G</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Vestido%20longo%20estampado%20verde%2Fazul" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</article>
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DgINdP0oPBW/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DgINdP0oPBW/media/?size=l" alt="Vestido midi marrom com faixa"></a>
+<div class="body">
+<h3 class="name">Vestido midi marrom com faixa</h3>
+<div class="price">de R$ 399 por <b>R$ 200</b></div>
+<div class="sizes">Tamanhos: P, M, G</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Vestido%20midi%20marrom%20com%20faixa" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<h2>Calças</h2>
+<div class="grid">
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DgFpHX6pTmE/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DgFpHX6pTmE/media/?size=l" alt="Calça pantalona estampada folhas"></a>
+<div class="body">
+<h3 class="name">Calça pantalona estampada folhas</h3>
+<div class="price">de R$ 625 por <b>R$ 313</b></div>
+<div class="sizes">Tamanhos: P, G, XG</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Cal%C3%A7a%20pantalona%20estampada%20folhas" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</article>
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DgFpHX6pTmE/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DgFpHX6pTmE/media/?size=l" alt="Calça pantalona verde oliva"></a>
+<div class="body">
+<h3 class="name">Calça pantalona verde oliva</h3>
+<div class="price">de R$ 579 por <b>R$ 290</b></div>
+<div class="sizes">Tamanhos: XG</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Cal%C3%A7a%20pantalona%20verde%20oliva" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<h2>Acessórios</h2>
+<div class="grid">
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DfcVSqDuwF8/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DfcVSqDuwF8/media/?size=l" alt="Brincos alongados geométricos"></a>
+<div class="body">
+<h3 class="name">Brincos alongados geométricos</h3>
+<div class="sizes">Peça autoral</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20o%20pre%C3%A7o%20dos%20Brincos%20alongados%20geom%C3%A9tricos" target="_blank" rel="noopener">Perguntar o preço</a>
+</div>
+</article>
+<article class="card">
+<a href="https://www.instagram.com/diztintaloja/p/DfE8HRjjZUX/" target="_blank" rel="noopener"><img src="https://www.instagram.com/p/DfE8HRjjZUX/media/?size=l" alt="Presilhas de cabelo autorais"></a>
+<div class="body">
+<h3 class="name">Presilhas de cabelo autorais</h3>
+<div class="sizes">Peça autoral</div>
+<a class="btn wa" href="https://wa.me/5531984002277?text=Ol%C3%A1%21%20Quero%20saber%20o%20pre%C3%A7o%20das%20Presilhas%20de%20cabelo%20autorais" target="_blank" rel="noopener">Perguntar o preço</a>
+</div>
+</article>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap">DIZTINTA · Savassi, Belo Horizonte · @diztintaloja</div>
+<div class="wrap">
+<h3>Fale com a gente</h3>
+<p>DIZTINTA · Savassi, Belo Horizonte · (31) 98400-2277</p>
+<div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fmelhoreslojasdasavassi-hash.github.io%2Fselect-oculos%2Fdiztinta%2F" alt="QR code desta página"></div>
+<div><a class="btn wa" href="https://wa.me/5531984002277" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+<div class="note">Preços e tamanhos sujeitos a alteração. Consulte a loja.</div>
+</div>
 </footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div id="toast">Link copiado!</div>
 <script>
-(function(){
-  var btn = document.getElementById('share');
-  var toast = document.getElementById('toast');
-  var timer = null;
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('on');
-    clearTimeout(timer);
-    timer = setTimeout(function(){ toast.classList.remove('on'); }, 2500);
-  }
-  btn.addEventListener('click', async function(){
-    var url = location.href;
-    var data = { title: document.title, text: 'DIZTINTA — moda autoral na Savassi, BH', url: url };
-    if (navigator.share) {
-      try { await navigator.share(data); return; } catch(e) {}
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast('Link copiado!');
-    } catch(e) {
-      var t = document.createElement('textarea');
-      t.value = url;
-      document.body.appendChild(t);
-      t.select();
-      try { document.execCommand('copy'); showToast('Link copiado!'); } catch(err) {}
-      document.body.removeChild(t);
-    }
-  });
-})();
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='on';setTimeout(function(){t.className='';},2200);}
+function share(){var u=location.href;var w=window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank');if(!w){if(navigator.clipboard){navigator.clipboard.writeText(u);}toast('Link copiado!');}}
 </script>
 </body>
 </html>
