@@ -115,12 +115,12 @@ var CONTATO = {
 ================================================================ */
 var CATALOGO = [
   {id:1,nome:"Canecas xadrez verde com bandeja",categoria:"Canecas",img:"../arterra/img/1.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:2,nome:"Caneca, copo e pote verde com tampa",categoria:"Canecas",img:"../arterra/img/7.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:3,nome:"Xícara listrada vermelha com pires e colher",categoria:"Xícaras e copinhos",img:"../arterra/img/2.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:4,nome:"Copinhos de café com esmalte salpicado",categoria:"Xícaras e copinhos",img:"../arterra/img/5.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:5,nome:"Tigela grande marrom-ocre",categoria:"Tigelas e bowls",img:"../arterra/img/3.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:6,nome:"Bowls com descanso de colher",categoria:"Tigelas e bowls",img:"../arterra/img/4.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:7,nome:"Bandeja verde com porta-petisco",categoria:"Bandejas e petiscos",img:"../arterra/img/6.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false}
+  {id:2,nome:"Tigela grande marrom-ocre",categoria:"Tigelas e bowls",img:"../arterra/img/2.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+  {id:3,nome:"Bowls com descanso de colher",categoria:"Tigelas e bowls",img:"../arterra/img/3.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+  {id:4,nome:"Bandeja verde com porta-petisco",categoria:"Bandejas e petiscos",img:"../arterra/img/4.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+  {id:5,nome:"Copinhos de café com esmalte salpicado",categoria:"Xícaras e copinhos",img:"../arterra/img/5.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+  {id:6,nome:"Xícara listrada vermelha com pires e colher",categoria:"Xícaras e copinhos",img:"../arterra/img/6.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+  {id:7,nome:"Caneca, copo e pote verde com tampa",categoria:"Canecas",img:"../arterra/img/7.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false}
 ];
 
 var URL_PAGINA = "https://melhoreslojasdasavassi-hash.github.io/select-oculos/arterra-lojinha/";
@@ -141,7 +141,7 @@ function render(){
     grupos[cat].forEach(function(p){
       html+='<article class="card" id="peca-'+p.id+'">';
       if(p.indisponivel){
-        html+='<a class="foto" href="'+CONTATO.instagram_perfil+'" target="_blank" rel="noopener" onerror="imgErro(this)"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" loading="lazy" onerror="imgErro(this)"></a>'
+        html+='<a class="foto" href="'+CONTATO.instagram_perfil+'" target="_blank" rel="noopener"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" loading="lazy" onerror="imgErro(this)"></a>'
              +'<div class="info"><span class="cat">'+cat+'</span><h3>'+p.nome+'</h3><div class="aviso-indisponivel">Esta peça não está mais disponível no site.</div>'
              +'<div class="botoes"><a class="btn btn-linha" target="_blank" rel="noopener" href="'+contatoUrl()+'">Mais informações</a>'
              +'<a class="btn btn-linha" target="_blank" rel="noopener" href="'+CONTATO.instagram_perfil+'">Procurar no site</a></div></div>';
@@ -192,7 +192,7 @@ function renderCarrinho(){
   });
   document.getElementById("itens-cart").innerHTML=vazio?'<div class="sem-itens">Seu carrinho está vazio.</div>':html;
   var st=subtotalTotal();
-  document.getElementById("subtotal-cart").textContent=st>0?"Subtotal: "+moeda(st):(vazio?"":"");
+  document.getElementById("subtotal-cart").textContent=st>0?"Subtotal: "+moeda(st):"";
 }
 function abrirCarrinho(){renderCarrinho();document.getElementById("overlay-cart").classList.add("aberta");}
 function fechar(id){document.getElementById(id).classList.remove("aberta");}
