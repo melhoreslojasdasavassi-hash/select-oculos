@@ -1,0 +1,41 @@
+name: arterra fotos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar fotos do Instagram
+        run: |
+          set -u
+          mkdir -p arterra/img
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+          baixar() {
+            n="$1"; code="$2"
+            curl -sL -A "$UA" -H "Accept: image/avif,image/webp,image/*,*/*" -o "arterra/img/$n.jpg" "https://www.instagram.com/p/$code/media/?size=l" || true
+            sz=$(stat -c%s "arterra/img/$n.jpg" 2>/dev/null || echo 0)
+            if [ "$sz" -lt 20000 ]; then
+              og=$(curl -sL -A "$UA" "https://www.instagram.com/p/$code/" | grep -o 'property="og:image" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//;s/&amp;/\&/g')
+              if [ -n "$og" ]; then
+                curl -sL -A "$UA" -o "arterra/img/$n.jpg" "$og" || true
+              fi
+            fi
+            echo "foto $n ($code): $(stat -c%s "arterra/img/$n.jpg" 2>/dev/null || echo 0) bytes"
+          }
+          baixar 1 DgWDeDouGHO
+          baixar 2 DgH3zRelWjy
+          baixar 3 DgWGbl8u_Bq
+          baixar 4 DgWGaGkOytt
+          baixar 5 DgWGi1iOplr
+          baixar 6 DgWC7wNOwGj
+          baixar 7 DgFkVTRBEGP
+      - name: Commit
+        run: |
+          git config user.name "arterra-fotos"
+          git config user.email "arterra-fotos@users.noreply.github.com"
+          git add arterra/img
+          git commit -m "arterra: fotos das pecas do Instagram" || echo "sem mudancas"
+          git push
