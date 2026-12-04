@@ -48,130 +48,156 @@ footer img.qr{border:8px solid #fff;border-radius:10px;margin:16px 0;background:
 .linha-botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 textarea.msg{width:100%;height:150px;font-family:inherit;font-size:.9rem;padding:10px;border:1px solid #ccc;border-radius:8px;margin-top:8px}
 .sem-itens{text-align:center;color:#6d645a;padding:12px 0}
+.aviso-flutuante{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--verde);color:#fff;padding:12px 22px;border-radius:30px;box-shadow:0 4px 14px rgba(47,42,38,.28);font-size:.95rem;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
+.aviso-flutuante.visivel{opacity:1}
 </style>
 </head>
 <body>
 <header>
-  <button class="btn-cart-topo" onclick="abrirCarrinho()">🛒 Carrinho <span id="contador">0</span></button>
-  <h1>ArTerra Cerâmicas</h1>
-  <p class="sub">Lojinha Virtual · cerâmica artesanal</p>
-  <a class="btn btn-share" href="#" onclick="return compartilhar(event)">Compartilhar</a>
+<button class="btn-cart-topo" onclick="abrirCarrinho()">🛒 Carrinho <span id="contador">0</span></button>
+<h1>ArTerra Cerâmicas</h1>
+<p class="sub">Lojinha Virtual · cerâmica artesanal</p>
+<a class="btn btn-share" href="#" onclick="return compartilhar(event)">Compartilhar</a>
 </header>
 <main id="catalogo"></main>
 <footer id="fale">
-  <h2>Fale com a gente</h2>
-  <p>Escaneie o QR code para voltar a esta lojinha ou chame a gente no direct:</p>
-  <img class="qr" id="qr" width="220" height="220" alt="QR code da Lojinha Virtual da ArTerra">
-  <br><a class="btn btn-terra" id="btn-fale" target="_blank" rel="noopener"></a>
+<h2>Fale com a gente</h2>
+<p>Escaneie o QR code para voltar a esta lojinha ou chame a gente no direct:</p>
+<img class="qr" id="qr" width="220" height="220" alt="QR code da Lojinha Virtual da ArTerra">
+<br><a class="btn btn-terra" id="btn-fale" target="_blank" rel="noopener"></a>
 </footer>
 
 <div class="overlay" id="overlay-cart">
-  <div class="painel">
-    <h2>Seu carrinho</h2>
-    <div id="itens-cart"></div>
-    <div class="subtotal" id="subtotal-cart"></div>
-    <div class="linha-botoes">
-      <button class="btn btn-verde" onclick="finalizarPedido()">Finalizar pedido</button>
-      <button class="btn btn-linha" onclick="esvaziarCarrinho()">Esvaziar</button>
-      <button class="btn btn-linha" onclick="fechar('overlay-cart')">Continuar comprando</button>
-    </div>
-  </div>
+<div class="painel">
+<h2>Seu carrinho</h2>
+<div id="itens-cart"></div>
+<div class="subtotal" id="subtotal-cart"></div>
+<div class="linha-botoes">
+<button class="btn btn-verde" onclick="finalizarPedido()">Finalizar pedido</button>
+<button class="btn btn-linha" onclick="esvaziarCarrinho()">Esvaziar</button>
+<button class="btn btn-linha" onclick="fechar('overlay-cart')">Continuar comprando</button>
+</div>
+</div>
 </div>
 
 <div class="overlay" id="overlay-msg">
-  <div class="painel">
-    <h2>Pedido pronto!</h2>
-    <p>Copie a mensagem abaixo e cole no direct da loja:</p>
-    <textarea class="msg" id="mensagem" readonly></textarea>
-    <div class="linha-botoes">
-      <button class="btn btn-verde" onclick="copiarMensagem()">Copiar mensagem</button>
-      <button class="btn btn-terra" onclick="abrirContato()">Abrir o direct da loja</button>
-      <button class="btn btn-linha" onclick="fechar('overlay-msg')">Fechar</button>
-    </div>
-  </div>
+<div class="painel">
+<h2>Pedido pronto!</h2>
+<p>Copie a mensagem abaixo e cole no direct da loja:</p>
+<textarea class="msg" id="mensagem" readonly></textarea>
+<div class="linha-botoes">
+<button class="btn btn-verde" onclick="copiarMensagem()">Copiar mensagem</button>
+<button class="btn btn-terra" onclick="abrirContato()">Abrir o direct da loja</button>
+<button class="btn btn-linha" onclick="fechar('overlay-msg')">Fechar</button>
 </div>
+</div>
+</div>
+
+<div class="aviso-flutuante" id="aviso-flutuante" role="status" aria-live="polite"></div>
 
 <script>
 /* ================================================================
-   CONTATO DA LOJA — CAMPO EDITÁVEL
-   A ArTerra atende por enquanto SÓ pelo direct do Instagram
-   (@arterra.ceramicas). Quando a loja tiver número de WhatsApp,
-   preencha "whatsapp" com país + DDD + número (ex.: "5531982526877")
-   e troque usar_whatsapp para true.
+CONTATO DA LOJA — CAMPO EDITÁVEL
+WhatsApp da loja: (31) 99966-0043 — Ana Carolina.
+Para trocar o número, preencha "whatsapp" com país + DDD + número
+(ex.: "5531999660043") e mantenha usar_whatsapp como true.
+Se a loja voltar a atender só pelo direct, use usar_whatsapp: false.
 ================================================================ */
 var CONTATO = {
-  usar_whatsapp: false,
-  whatsapp: "",
-  instagram_direct: "https://ig.me/m/arterra.ceramicas",
-  instagram_perfil: "https://www.instagram.com/arterra.ceramicas/",
-  rotulo_direct: "Chamar no direct"
+usar_whatsapp: true,
+whatsapp: "5531999660043",
+instagram_direct: "https://ig.me/m/arterra.ceramicas",
+instagram_perfil: "https://www.instagram.com/arterra.ceramicas/",
+rotulo_direct: "Chamar no direct"
 };
 
 /* ================================================================
-   CATÁLOGO — preço cheio ("preco") e preço no Pix ("precoPix") são
-   opcionais: se "preco" ficar vazio, nada de preço aparece e o botão
-   vira "Perguntar o preço". "tamanhos" também é opcional.
-   Peça fora do site: indisponivel:true (card com aviso).
+CATÁLOGO — preço cheio ("preco") e preço no Pix ("precoPix") são
+opcionais: se "preco" ficar vazio, nada de preço aparece e o botão
+vira "Perguntar o preço". "tamanhos" também é opcional.
+Peça fora do site: indisponivel:true (card com aviso).
 ================================================================ */
 var CATALOGO = [
-  {id:1,nome:"Canecas xadrez verde com bandeja",categoria:"Canecas",img:"../arterra/img/1.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:2,nome:"Tigela grande marrom-ocre",categoria:"Tigelas e bowls",img:"../arterra/img/2.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:3,nome:"Bowls com descanso de colher",categoria:"Tigelas e bowls",img:"../arterra/img/3.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:4,nome:"Bandeja verde com porta-petisco",categoria:"Bandejas e petiscos",img:"../arterra/img/4.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:5,nome:"Copinhos de café com esmalte salpicado",categoria:"Xícaras e copinhos",img:"../arterra/img/5.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:6,nome:"Xícara listrada vermelha com pires e colher",categoria:"Xícaras e copinhos",img:"../arterra/img/6.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
-  {id:7,nome:"Caneca, copo e pote verde com tampa",categoria:"Canecas",img:"../arterra/img/7.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false}
+{id:1,nome:"Canecas xadrez verde com bandeja",categoria:"Canecas",img:"../arterra/img/1.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:2,nome:"Tigela grande marrom-ocre",categoria:"Tigelas e bowls",img:"../arterra/img/2.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:3,nome:"Bowls com descanso de colher",categoria:"Tigelas e bowls",img:"../arterra/img/3.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:4,nome:"Bandeja verde com porta-petisco",categoria:"Bandejas e petiscos",img:"../arterra/img/4.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:5,nome:"Copinhos de café com esmalte salpicado",categoria:"Xícaras e copinhos",img:"../arterra/img/5.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:6,nome:"Xícara listrada vermelha com pires e colher",categoria:"Xícaras e copinhos",img:"../arterra/img/6.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false},
+{id:7,nome:"Caneca, copo e pote verde com tampa",categoria:"Canecas",img:"../arterra/img/7.jpg",preco:"",precoPix:"",tamanhos:"",indisponivel:false}
 ];
 
 var URL_PAGINA = "https://melhoreslojasdasavassi-hash.github.io/select-oculos/arterra-lojinha/";
 
-function contatoUrl(){return (CONTATO.usar_whatsapp && CONTATO.whatsapp) ? "https://wa.me/"+CONTATO.whatsapp : CONTATO.instagram_direct;}
+function contatoUrl(msg){return (CONTATO.usar_whatsapp && CONTATO.whatsapp) ? "https://wa.me/"+CONTATO.whatsapp+"?text="+encodeURIComponent(msg||"Olá, ArTerra Cerâmicas! Vi a Lojinha Virtual e gostaria de mais informações.") : CONTATO.instagram_direct;}
 function contatoRotulo(){return (CONTATO.usar_whatsapp && CONTATO.whatsapp) ? "Falar no WhatsApp" : CONTATO.rotulo_direct;}
 function moeda(v){return "R$ "+v.toFixed(2).replace(".",",");}
 
 function porCategoria(){
-  var grupos={};
-  CATALOGO.forEach(function(p){(grupos[p.categoria]=grupos[p.categoria]||[]).push(p);});
-  return grupos;
+var grupos={};
+CATALOGO.forEach(function(p){(grupos[p.categoria]=grupos[p.categoria]||[]).push(p);});
+return grupos;
 }
 function render(){
-  var main=document.getElementById("catalogo"), grupos=porCategoria(), html="";
-  Object.keys(grupos).forEach(function(cat){
-    html+='<section class="categoria" id="cat-'+cat.replace(/[^a-z0-9]/gi,"-").toLowerCase()+'"><h2>'+cat+'</h2><div class="grid">';
-    grupos[cat].forEach(function(p){
-      html+='<article class="card" id="peca-'+p.id+'">';
-      if(p.indisponivel){
-        html+='<a class="foto" href="'+CONTATO.instagram_perfil+'" target="_blank" rel="noopener"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" loading="lazy" onerror="imgErro(this)"></a>'
-             +'<div class="info"><span class="cat">'+cat+'</span><h3>'+p.nome+'</h3><div class="aviso-indisponivel">Esta peça não está mais disponível no site.</div>'
-             +'<div class="botoes"><a class="btn btn-linha" target="_blank" rel="noopener" href="'+contatoUrl()+'">Mais informações</a>'
-             +'<a class="btn btn-linha" target="_blank" rel="noopener" href="'+CONTATO.instagram_perfil+'">Procurar no site</a></div></div>';
-      } else {
-        var precoTxt="";
-        if(p.preco){precoTxt=moeda(parseFloat(String(p.preco).replace(",","."))); if(p.precoPix){precoTxt+='<span class="pix">no Pix: '+moeda(parseFloat(String(p.precoPix).replace(",",".")))+'</span>';}}
-        html+='<a class="foto" href="'+CONTATO.instagram_perfil+'" target="_blank" rel="noopener"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" loading="lazy" onerror="imgErro(this)"></a>'
-             +'<div class="info"><span class="cat">'+cat+'</span><h3>'+p.nome+'</h3>'
-             +(p.tamanhos?'<div class="tam">Tamanhos: '+p.tamanhos+'</div>':"")
-             +(p.preco?'<div class="preco">'+precoTxt+'</div>':"")
-             +'<div class="botoes">'
-             +'<button class="btn btn-verde" onclick="addCarrinho('+p.id+')">Adicionar ao carrinho</button>'
-             +'<a class="btn btn-linha" target="_blank" rel="noopener" href="'+contatoUrl()+'">'+(p.preco?contatoRotulo():"Perguntar o preço")+'</a>'
-             +'</div></div>';
-      }
-      html+='</article>';
-    });
-    html+='</div></section>';
-  });
-  main.innerHTML=html;
-  document.getElementById("btn-fale").textContent=contatoRotulo();
-  document.getElementById("btn-fale").href=contatoUrl();
-  document.getElementById("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(URL_PAGINA);
-  atualizaContador();
+var main=document.getElementById("catalogo"), grupos=porCategoria(), html="";
+Object.keys(grupos).forEach(function(cat){
+html+='<section class="categoria" id="cat-'+cat.replace(/[^a-z0-9]/gi,"-").toLowerCase()+'"><h2>'+cat+'</h2><div class="grid">';
+grupos[cat].forEach(function(p){
+html+='<article class="card" id="peca-'+p.id+'">';
+if(p.indisponivel){
+html+='<a class="foto" target="_blank" rel="noopener" href="'+contatoUrl()+'"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" onerror="imgErro(this)"></a>'
++'<div class="info"><div class="cat">'+p.categoria+'</div><h3>'+p.nome+'</h3>'
++'<div class="botoes"><div class="aviso-indisponivel">Peça indisponível no site. Fale com a loja.</div>'
++'<a class="btn btn-linha" target="_blank" rel="noopener" href="'+contatoUrl()+'">Procurar no site</a></div></div>';
+} else {
+var precoTxt="";
+if(p.preco){precoTxt='<div class="preco">'+moeda(precoNum(p))+(p.precoPix?'<span class="pix">No Pix: '+moeda(precoNum({preco:p.precoPix}))+'</span>':"")+'</div>';}
+html+='<a class="foto" target="_blank" rel="noopener" href="'+(p.link||CONTATO.instagram_perfil)+'"><img class="foto" src="'+p.img+'" alt="'+p.nome+'" onerror="imgErro(this)"></a>'
++'<div class="info"><div class="cat">'+p.categoria+'</div><h3>'+p.nome+'</h3>'
++(p.tamanhos?'<div class="tam">Tamanhos: '+p.tamanhos+'</div>':"")
++(p.preco?precoTxt:"")
++'<div class="botoes">'
++'<button class="btn btn-verde" onclick="addCarrinho('+p.id+',this)">Adicionar ao carrinho</button>'
++'<a class="btn btn-linha" target="_blank" rel="noopener" href="'+contatoUrl("Olá, ArTerra Cerâmicas! Vi a peça "+p.nome+" na Lojinha Virtual e gostaria de mais informações.")+'">'+(p.preco?contatoRotulo():"Perguntar o preço")+'</a>'
++'</div></div>';
+}
+html+='</article>';
+});
+html+='</div></section>';
+});
+main.innerHTML=html;
+document.getElementById("btn-fale").textContent=contatoRotulo();
+document.getElementById("btn-fale").href=contatoUrl();
+document.getElementById("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(URL_PAGINA);
+atualizaContador();
 }
 
-/* --- carrinho guardado no navegador --- */
-function lerCart(){try{return JSON.parse(localStorage.getItem("arterra_lojinha_cart")||"{}");}catch(e){return {};}}
-function salvarCart(c){localStorage.setItem("arterra_lojinha_cart",JSON.stringify(c));}
-function addCarrinho(id){var c=lerCart();c[id]=(c[id]||0)+1;salvarCart(c);atualizaContador();}
+/* --- aviso curto e visível na tela (some sozinho em ~2s) --- */
+function mostrarAviso(texto){
+var el=document.getElementById("aviso-flutuante");
+if(!el)return;
+el.textContent=texto;
+el.classList.add("visivel");
+if(mostrarAviso.timer)clearTimeout(mostrarAviso.timer);
+mostrarAviso.timer=setTimeout(function(){el.classList.remove("visivel");},2000);
+}
+
+/* --- carrinho guardado no navegador (com fallback em memória) --- */
+var cartMemoria={}, cartStorageOk=true;
+function lerCart(){
+if(cartStorageOk){
+try{return JSON.parse(localStorage.getItem("arterra_lojinha_cart")||"{}");}
+catch(e){cartStorageOk=false;}
+}
+return JSON.parse(JSON.stringify(cartMemoria));
+}
+function salvarCart(c){
+cartMemoria=JSON.parse(JSON.stringify(c));
+if(!cartStorageOk)return;
+try{localStorage.setItem("arterra_lojinha_cart",JSON.stringify(c));}
+catch(e){cartStorageOk=false;}
+}
+function addCarrinho(id,btn){var c=lerCart();c[id]=(c[id]||0)+1;salvarCart(c);atualizaContador();mostrarAviso("Adicionado ao carrinho ✓");if(btn){var rotulo=btn.textContent;btn.textContent="Adicionado ✓";setTimeout(function(){btn.textContent=rotulo;},2000);}}
 function mudarQtd(id,delta){var c=lerCart();if(!c[id])return;c[id]+=delta;if(c[id]<1)delete c[id];salvarCart(c);renderCarrinho();atualizaContador();}
 function removerItem(id){var c=lerCart();delete c[id];salvarCart(c);renderCarrinho();atualizaContador();}
 function esvaziarCarrinho(){salvarCart({});renderCarrinho();atualizaContador();}
@@ -182,76 +208,77 @@ function precoNum(p){return p.preco?parseFloat(String(p.preco).replace(",","."))
 function subtotalTotal(){var c=lerCart(),t=0;Object.keys(c).forEach(function(k){var p=achar(k);if(p&&precoNum(p))t+=precoNum(p)*c[k];});return t;}
 
 function renderCarrinho(){
-  var c=lerCart(),html="",vazio=true;
-  Object.keys(c).forEach(function(k){
-    var p=achar(k);if(!p)return;vazio=false;
-    html+='<div class="item-carrinho"><div class="nome">'+p.nome+(p.preco?'<br><small>'+moeda(precoNum(p))+' cada</small>':"")+'</div>'
-         +'<div class="qtd"><button onclick="mudarQtd('+k+',-1)">−</button><span>'+c[k]+'</span><button onclick="mudarQtd('+k+',1)">+</button></div>'
-         +'<div>'+(p.preco?moeda(precoNum(p)*c[k]):"")+'</div>'
-         +'<button class="remover" onclick="removerItem('+k+')">remover</button></div>';
-  });
-  document.getElementById("itens-cart").innerHTML=vazio?'<div class="sem-itens">Seu carrinho está vazio.</div>':html;
-  var st=subtotalTotal();
-  document.getElementById("subtotal-cart").textContent=st>0?"Subtotal: "+moeda(st):"";
+var c=lerCart(),html="",vazio=true;
+Object.keys(c).forEach(function(k){
+var p=achar(k);if(!p)return;vazio=false;
+html+='<div class="item-carrinho"><div class="nome">'+p.nome+(p.preco?'<br><small>'+moeda(precoNum(p))+' cada</small>':"")+'</div>'
++'<div class="qtd"><button onclick="mudarQtd('+k+',-1)">−</button><span>'+c[k]+'</span><button onclick="mudarQtd('+k+',1)">+</button></div>'
++'<div>'+(p.preco?moeda(precoNum(p)*c[k]):"")+'</div>'
++'<button class="remover" onclick="removerItem('+k+')">remover</button></div>';
+});
+document.getElementById("itens-cart").innerHTML=vazio?'<div class="sem-itens">Seu carrinho está vazio.</div>':html;
+var st=subtotalTotal();
+document.getElementById("subtotal-cart").textContent=st>0?"Subtotal: "+moeda(st):"";
 }
 function abrirCarrinho(){renderCarrinho();document.getElementById("overlay-cart").classList.add("aberta");}
 function fechar(id){document.getElementById(id).classList.remove("aberta");}
 
 /* --- finalizar pedido: monta a mensagem e abre o contato --- */
 function mensagemPedido(){
-  var c=lerCart(),linhas=[];
-  Object.keys(c).forEach(function(k){
-    var p=achar(k);if(!p)return;
-    var detalhe=p.preco?moeda(precoNum(p))+" cada (subtotal "+moeda(precoNum(p)*c[k])+")":"peça sob consulta";
-    linhas.push("• "+c[k]+"x "+p.nome+" — "+detalhe);
-  });
-  var msg="Olá, ArTerra Cerâmicas! Gostaria de fazer um pedido pela Lojinha Virtual:\n"+linhas.join("\n");
-  var st=subtotalTotal();
-  if(st>0)msg+="\nSubtotal: "+moeda(st);
-  return msg;
+var c=lerCart(),linhas=[];
+Object.keys(c).forEach(function(k){
+var p=achar(k);if(!p)return;
+var detalhe=p.preco?moeda(precoNum(p))+" cada (subtotal "+moeda(precoNum(p)*c[k])+")":"peça sob consulta";
+linhas.push("• "+c[k]+"x "+p.nome+" — "+detalhe);
+});
+var msg="Olá, ArTerra Cerâmicas! Gostaria de fazer um pedido pela Lojinha Virtual:\n"+linhas.join("\n");
+var st=subtotalTotal();
+if(st>0)msg+="\nSubtotal: "+moeda(st);
+return msg;
 }
 function finalizarPedido(){
-  if(totalItens()<1){document.getElementById("itens-cart").innerHTML='<div class="sem-itens">Seu carrinho está vazio.</div>';return;}
-  var msg=mensagemPedido();
-  if(CONTATO.usar_whatsapp && CONTATO.whatsapp){window.open("https://wa.me/"+CONTATO.whatsapp+"?text="+encodeURIComponent(msg),"_blank");}
-  else{document.getElementById("mensagem").value=msg;fechar("overlay-cart");document.getElementById("overlay-msg").classList.add("aberta");}
+if(totalItens()<1){document.getElementById("itens-cart").innerHTML='<div class="sem-itens">Seu carrinho está vazio.</div>';return;}
+var msg=mensagemPedido();
+if(CONTATO.usar_whatsapp && CONTATO.whatsapp){window.open("https://wa.me/"+CONTATO.whatsapp+"?text="+encodeURIComponent(msg),"_blank");}
+else{document.getElementById("mensagem").value=msg;fechar("overlay-cart");document.getElementById("overlay-msg").classList.add("aberta");}
 }
 function copiarMensagem(){
-  var ta=document.getElementById("mensagem");
-  ta.select();try{document.execCommand("copy");}catch(e){}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value);
-  alert("Mensagem copiada! Cole no direct da ArTerra.");
+var ta=document.getElementById("mensagem");
+ta.select();try{document.execCommand("copy");}catch(e){}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value);
+alert("Mensagem copiada! Cole no direct da ArTerra.");
 }
 function abrirContato(){window.open(contatoUrl(),"_blank");}
 
-/* --- compartilhar (wa.me com fallback que copia o link) --- */
+/* --- compartilhar: copia o link da própria página --- */
 function compartilhar(ev){
-  ev.preventDefault();
-  var texto="Veja a Lojinha Virtual da ArTerra Cerâmicas: "+URL_PAGINA;
-  var w=null;
-  try{w=window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");}catch(e){}
-  if(!w){copiarTexto(texto);}
-  return false;
+ev.preventDefault();
+copiarTexto(URL_PAGINA);
+return false;
 }
 function copiarTexto(t){
-  var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");}catch(e){}
-  document.body.removeChild(ta);
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);
-  alert("Link copiado!");
+function copiado(){mostrarAviso("Link copiado!");}
+function fallback(){
+var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");}catch(e){}
+document.body.removeChild(ta);
+copiado();
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(copiado,fallback);}
+else{fallback();}
 }
 
 /* --- link quebrado: peça → categoria → menu de categorias → contato --- */
 function imgErro(el){
-  var card=el.closest?el.closest(".card"):null;
-  var cat=card?card.querySelector(".cat"):null;
-  var destino=cat?document.getElementById("cat-"+cat.textContent.replace(/[^a-z0-9]/gi,"-").toLowerCase()):document.getElementById("catalogo");
-  var caixa=document.createElement("div");
-  caixa.className="aviso-indisponivel";caixa.style.height="230px";caixa.style.display="flex";
-  caixa.style.flexDirection="column";caixa.style.justifyContent="center";caixa.style.gap="10px";
-  caixa.innerHTML="<span>Imagem não carregou.</span><a href='"+(destino?"#"+destino.id:URL_PAGINA)+"' style='color:var(--terra)'>Procurar no site</a><a target='_blank' rel='noopener' href='"+contatoUrl()+"' style='color:var(--terra)'>Mais informações</a>";
-  var foto=el.closest?el.closest("a.foto"):null;
-  if(foto&&foto.parentNode){foto.parentNode.replaceChild(caixa,foto);}else if(el.parentNode){el.parentNode.replaceChild(caixa,el);}
+var card=el.closest?el.closest(".card"):null;
+var cat=card?card.querySelector(".cat"):null;
+var destino=cat?document.getElementById("cat-"+cat.textContent.replace(/[^a-z0-9]/gi,"-").toLowerCase()):document.getElementById("catalogo");
+var caixa=document.createElement("div");
+caixa.className="aviso-indisponivel";caixa.style.height="230px";caixa.style.display="flex";
+caixa.style.flexDirection="column";caixa.style.justifyContent="center";caixa.style.gap="10px";
+caixa.innerHTML="<span>Imagem não carregou.</span><a href='"+(destino?"#"+destino.id:URL_PAGINA)+"' style='color:var(--terra)'>Procurar no site</a><a target='_blank' rel='noopener' href='"+contatoUrl()+"' style='color:var(--terra)'>Mais informações</a>";
+var foto=el.closest?el.closest("a.foto"):null;
+if(foto&&foto.parentNode){foto.parentNode.replaceChild(caixa,foto);}else if(el.parentNode){el.parentNode.replaceChild(caixa,el);}
 }
 
 render();
