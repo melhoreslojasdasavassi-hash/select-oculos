@@ -12,10 +12,11 @@ html,body{height:100%;overflow:hidden;background:#111;font-family:-apple-system,
 #overlay{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(0,0,0,.35)}
 #overlay h1{color:#fff;font-size:clamp(28px,7vw,64px);letter-spacing:.28em;font-weight:300;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 #overlay p{color:rgba(255,255,255,.85);font-size:clamp(12px,3vw,16px);letter-spacing:.18em;text-transform:uppercase;margin-bottom:34px}
-#entrar{display:inline-block;padding:16px 44px;border:1px solid rgba(255,255,255,.85);border-radius:2px;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.06);transition:.3s;backdrop-filter:blur(4px)}
-#entrar:hover{background:#fff;color:#111}
+#entrar{display:inline-block;padding:16px 44px;border:1px solid rgba(255,255,255,.85);border-radius:2px;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.06);transition:.3s;backdrop-filter:blur(4px);animation:chama 2.6s ease-in-out infinite}
+#entrar:hover{background:#fff;color:#111;animation:none}
 #seta{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.7);font-size:22px;animation:pula 1.8s infinite}
 @keyframes pula{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+@keyframes chama{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 </style>
 </head>
 <body>
@@ -29,7 +30,7 @@ html,body{height:100%;overflow:hidden;background:#111;font-family:-apple-system,
 <div id="seta">&#8595;</div>
 <script>
 /* ====== EDITE AQUI ====== */
-var VIDEO = ""; /* link direto do video, ex: "video.mp4" ou "https://.../video.mp4" */
+var VIDEO = "video.mp4"; /* link direto do video, ex: "video.mp4" ou "https://.../video.mp4" */
 var DESTINO = "https://www.simonelit.com"; /* site que a abertura abre */
 /* ======================== */
 var v = document.getElementById("bg");
