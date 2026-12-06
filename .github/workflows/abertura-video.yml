@@ -1,0 +1,29 @@
+name: abertura-video
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar video do reel
+        run: |
+          mkdir -p abertura
+          URL='https://scontent-lga3-3.cdninstagram.com/o1/v/t2/f2/m86/AQORqck1NjxjkQGlfbpFBFgqwTGlHCMtZQn_uzYR2uD-qgNu6z-eVYqgD4gNJR79AotD5hsCqbh7hLiCNVMB5uAF3RHD_MBg-4nswoY.mp4?_nc_cat=109&_nc_sid=5e9851&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_ohc=HO4TSXH5CLAQ7kNvwHH2LeX&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjEyNjIwNDMxMTM0NDU3NSwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoxMCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=116e3c3501c0a042&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC84NDAxNEMzNDdCMTY0NzdFOEMzOUE2RjVGQjY5Mjc0Ml92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE3MzZFNUQ1OTVENzQ4RjFCRjk1OTYzM0Y0N0M3RTRGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb-1pTLsPHGBxUCKAJDMywXQCRmZmZmZmYYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=97wX1K5SR_FgxKF1Y0ODRQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5xo3muMQR5w8ByGEFQskQkE2xCYSKvrD_saNRgDjI_w2338SWRjbHgVr8KA69dh0yrt7uWB0rPCnbxGL1j90BnlsV_k8PUAhfQ7H3t0Ne49gF3-Ht0NtyEOeG0&oh=00_AQWVzgPaTEe2IH-hapNjs8hhpW01VzG9QOiBc2LaglP0dA&oe=6B16AEAE'
+          curl -L --fail --retry 2 --max-time 240 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36' -o abertura/video.mp4 "$URL" || true
+          if [ ! -s abertura/video.mp4 ] || [ "$(stat -c%s abertura/video.mp4)" -lt 50000 ]; then
+            pip install -q yt-dlp
+            yt-dlp -f "mp4/best" -o abertura/video.mp4 "https://www.instagram.com/reel/DglH80NAKZm/" || true
+          fi
+          ls -l abertura/video.mp4
+          file abertura/video.mp4
+          test "$(stat -c%s abertura/video.mp4)" -gt 50000
+      - name: Publicar video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abertura/video.mp4
+          git commit -m "abertura: video de fundo do reel"
+          git push
