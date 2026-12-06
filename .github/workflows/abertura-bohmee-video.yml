@@ -24,7 +24,9 @@ jobs:
             fi
           fi
           ls -l abertura-bohmee/ || true
-          ffmpeg -y -i abertura-bohmee/video.mp4 -vframes 1 -q:v 3 abertura-bohmee/poster.jpg || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -y -ss 1 -i abertura-bohmee/video.mp4 -vframes 1 -vf "scale=720:-2" -q:v 4 abertura-bohmee/poster.jpg || true
           ls -l abertura-bohmee/ || true
       - name: Publicar arquivos
         run: |
