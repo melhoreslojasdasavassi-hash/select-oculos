@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMONELIT</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#fallback{position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,#1a1a1a 0%,#3a2f2a 50%,#1a1a1a 100%)}
+#overlay{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(0,0,0,.35)}
+#overlay h1{color:#fff;font-size:clamp(28px,7vw,64px);letter-spacing:.28em;font-weight:300;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+#overlay p{color:rgba(255,255,255,.85);font-size:clamp(12px,3vw,16px);letter-spacing:.18em;text-transform:uppercase;margin-bottom:34px}
+#entrar{display:inline-block;padding:16px 44px;border:1px solid rgba(255,255,255,.85);border-radius:2px;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.06);transition:.3s;backdrop-filter:blur(4px)}
+#entrar:hover{background:#fff;color:#111}
+#seta{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.7);font-size:22px;animation:pula 1.8s infinite}
+@keyframes pula{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+</style>
+</head>
+<body>
+<div id="fallback"></div>
+<video id="bg" autoplay muted loop playsinline preload="auto"></video>
+<div id="overlay">
+<h1>SIMONELIT</h1>
+<p>Bem-vinda</p>
+<a id="entrar" href="https://www.simonelit.com">Entrar no site</a>
+</div>
+<div id="seta">&#8595;</div>
+<script>
+/* ====== EDITE AQUI ====== */
+var VIDEO = ""; /* link direto do video, ex: "video.mp4" ou "https://.../video.mp4" */
+var DESTINO = "https://www.simonelit.com"; /* site que a abertura abre */
+/* ======================== */
+var v = document.getElementById("bg");
+var a = document.getElementById("entrar");
+a.href = DESTINO;
+if (VIDEO) {
+  v.src = VIDEO;
+  v.style.display = "block";
+  document.getElementById("fallback").style.display = "none";
+  v.play().catch(function(){});
+} else {
+  v.style.display = "none";
+}
+</script>
+</body>
+</html>
