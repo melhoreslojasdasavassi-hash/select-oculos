@@ -1,0 +1,35 @@
+name: abertura-bohmee-video
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar video do reel
+        run: |
+          mkdir -p abertura-bohmee
+          pip install -q yt-dlp
+          yt-dlp -f "mp4/best" --no-playlist -o abertura-bohmee/video.mp4 "https://www.instagram.com/reel/Dfha4NHNUai/" || true
+          if [ ! -s abertura-bohmee/video.mp4 ] || [ "$(stat -c%s abertura-bohmee/video.mp4)" -lt 50000 ]; then
+            rm -f abertura-bohmee/video.mp4
+            curl -sL --max-time 60 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36" "https://www.instagram.com/reel/Dfha4NHNUai/embed/captioned/" -o embed.html || true
+            python3 -c "import re,json;t=open('embed.html',encoding='utf-8',errors='ignore').read();m=re.search(r'\"video_url\":\"(.*?)\"',t);print(json.loads('\"'+m.group(1)+'\"') if m else '')" > vurl.txt || true
+            VURL=$(cat vurl.txt)
+            echo "URL encontrada: $VURL"
+            if [ -n "$VURL" ]; then
+              curl -L --fail --max-time 300 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36" -o abertura-bohmee/video.mp4 "$VURL" || true
+            fi
+          fi
+          ls -l abertura-bohmee/ || true
+          ffmpeg -y -i abertura-bohmee/video.mp4 -vframes 1 -q:v 3 abertura-bohmee/poster.jpg || true
+          ls -l abertura-bohmee/ || true
+      - name: Publicar arquivos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abertura-bohmee
+          git commit -m "abertura-bohmee: video de fundo e poster" || true
+          git push
