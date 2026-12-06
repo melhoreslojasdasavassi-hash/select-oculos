@@ -1,0 +1,37 @@
+name: abertura-figurino-video
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar video do reel
+        run: |
+          mkdir -p abertura-figurino
+          pip install -q yt-dlp
+          yt-dlp -f "mp4/best" --no-playlist -o abertura-figurino/video.mp4 "https://www.instagram.com/reel/DdHiDeJNP57/" || true
+          if [ ! -s abertura-figurino/video.mp4 ] || [ "$(stat -c%s abertura-figurino/video.mp4)" -lt 50000 ]; then
+            rm -f abertura-figurino/video.mp4
+            curl -sL --max-time 60 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36" "https://www.instagram.com/reel/DdHiDeJNP57/embed/captioned/" -o embed.html || true
+            python3 -c "import re,json;t=open('embed.html',encoding='utf-8',errors='ignore').read();m=re.search(r'\"video_url\":\"(.*?)\"',t);print(json.loads('\"'+m.group(1)+'\"') if m else '')" > vurl.txt || true
+            VURL=$(cat vurl.txt)
+            echo "URL encontrada: $VURL"
+            if [ -n "$VURL" ]; then
+              curl -L --fail --max-time 300 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36" -o abertura-figurino/video.mp4 "$VURL" || true
+            fi
+          fi
+          ls -l abertura-figurino/ || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -y -ss 1 -i abertura-figurino/video.mp4 -vframes 1 -vf "scale=720:-2" -q:v 4 abertura-figurino/poster.jpg || true
+          ls -l abertura-figurino/ || true
+      - name: Publicar arquivos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abertura-figurino
+          git commit -m "abertura-figurino: video de fundo e poster" || true
+          git push
